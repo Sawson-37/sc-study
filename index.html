@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SC学習" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%234f46e5'/%3E%3Cpath d='M90 36L42 56v36c0 30 20.5 57.5 48 64 27.5-6.5 48-34 48-64V56L90 36zm-8 78L60 92l8.5-8.5L82 97l29.5-29.5L120 76l-38 38z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M32 12L14 19.5v13c0 11 7.5 21 18 23.5 10.5-2.5 18-12.5 18-23.5v-13L32 12zm-3 28.5L21 32.5l3-3 5 5 11-11 3 3-14 14z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <title>情報処理安全確保支援士 学習コンパニオン</title>
+  <style>
+    /* =========================================
+       基本リセット ＆ カラー変数（ライト固定）
+    ========================================= */
+    :root {
+      color-scheme: light;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-sub: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #065f46;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
+      --warn: #f59e0b;
+      --warn-bg: #fffbeb;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg) !important;
+      color: var(--text) !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================
+       レイアウト
+    ========================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+    }
+
+    .header-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      white-space: nowrap;
+    }
+
+    .app-main {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px 14px calc(88px + env(safe-area-inset-bottom));
+    }
+
+    .section-stack > * + * {
+      margin-top: 14px;
+    }
+
+    /* =========================================
+       カード ＆ タイポグラフィ
+    ========================================= */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-hero {
+      background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.22);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .flex-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .flex-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    /* =========================================
+       ボタン
+    ========================================= */
+    button, .btn-link {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease;
+      text-decoration: none;
+    }
+
+    button:active, .btn-link:active {
+      transform: scale(0.98);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      min-height: 44px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 12px;
+      min-height: 36px;
+      border-radius: 10px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+
+    .btn-white {
+      background-color: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-sub);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-soft {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .btn-danger-soft {
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .btn-dark {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+
+    /* =========================================
+       KPI ＆ プログレスバー
+    ========================================= */
+    .kpi-box {
+      background-color: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .kpi-unit {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-fill.green {
+      background-color: var(--success);
+    }
+
+    .cat-bar-item {
+      margin-top: 10px;
+    }
+
+    .cat-bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    /* =========================================
+       フォーム・入力・トグル
+    ========================================= */
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background-color: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: #cbd5e1;
+      border-radius: 999px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    /* =========================================
+       モード選択ボタン ＆ クイズ選択肢
+    ========================================= */
+    .mode-card {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface-sub);
+      text-align: left;
+      color: var(--text);
+      width: 100%;
+    }
+
+    .mode-card.active {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+      color: #312e81;
+    }
+
+    .mode-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .mode-card-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 3px 0 0;
+    }
+
+    .mode-card.active .mode-card-desc {
+      color: #4338ca;
+    }
+
+    .mode-card.full-span {
+      grid-column: span 2;
+    }
+
+    .option-btn {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background-color: #ffffff;
+      color: var(--text);
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background-color: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success-text);
+    }
+
+    .option-btn.wrong {
+      background-color: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger-text);
+    }
+
+    .option-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background-color: var(--surface-sub);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.correct .option-badge {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong .option-badge {
+      background-color: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .exp-box {
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 8px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-sub);
+    }
+
+    .exp-box.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    /* =========================================
+       暗記モード（赤シート風）
+    ========================================= */
+    .memo-desc {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background-color: var(--surface-sub);
+      font-size: 13px;
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .memo-desc.masked {
+      background-color: #1e293b;
+      color: transparent;
+      user-select: none;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .memo-desc.masked::after {
+      content: "タップして解説を表示";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* =========================================
+       過去問道場リンクカード
+    ========================================= */
+    .hub-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--surface-sub);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .hub-link + .hub-link {
+      margin-top: 8px;
+    }
+
+    .hub-link:hover {
+      border-color: var(--primary-border);
+      background-color: var(--primary-light);
+    }
+
+    /* =========================================
+       固定ボトムナビゲーション
+    ========================================= */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background-color: var(--primary-light);
+    }
+
+    /* =========================================
+       モーダル ＆ トースト
+    ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background-color: #ffffff;
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(80px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 70;
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .list-item {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-sub);
+      border: 1px solid var(--border);
+    }
+
+    .list-item + .list-item {
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">SC 学習コンパニオン</h1>
+          <p class="brand-sub">情報処理安全確保支援士 対策</p>
+        </div>
+      </div>
+      <span class="badge-pill" id="header-pool-badge">全100問</span>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="app-main">
+
+    <!-- ==========================================
+         TAB 1: ホーム
+    ========================================== -->
+    <section id="tab-home" class="section-stack">
+
+      <!-- ヒーロー：ランダム15問クイックスタート -->
+      <div class="card-hero">
+        <div class="flex-between" style="margin-bottom: 10px;">
+          <span style="font-size:12px; font-weight:700; opacity:0.9;">スキマ時間のおすすめ演習</span>
+          <span style="font-size:11px; font-weight:700; background:rgba(255,255,255,0.2); padding:3px 8px; border-radius:999px;">全問プール対応</span>
+        </div>
+        <h2 style="margin:0 0 6px; font-size:18px; font-weight:800;">ランダム15問チャレンジ</h2>
+        <p style="margin:0 0 14px; font-size:12px; opacity:0.9;">全100問＋自作問題から毎回ランダムに出題。全4選択肢の解説付きで効率よく定着。</p>
+        <button type="button" class="btn btn-white btn-block" onclick="quickStartRandom15()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          ランダム15問を開始する
+        </button>
+      </div>
+
+      <!-- KPI（累計学習数・連続学習日数） -->
+      <div class="grid-2">
+        <div class="kpi-box">
+          <div class="kpi-label">累計学習問題数</div>
+          <div class="kpi-value"><span id="home-total-solved">0</span><span class="kpi-unit">問</span></div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">連続学習日数</div>
+          <div class="kpi-value"><span id="home-streak-days">0</span><span class="kpi-unit">日</span></div>
+        </div>
+      </div>
+
+      <!-- 全100問 網羅率＆カテゴリ別正答率 -->
+      <div class="card">
+        <div class="flex-between" style="margin-bottom: 8px;">
+          <div>
+            <h3 class="card-title">内蔵100問 クリア状況</h3>
+            <p class="card-sub" id="home-coverage-text">0 / 100問 クリア（正答率 --%）</p>
+          </div>
+          <span id="home-coverage-pct" style="font-size:18px; font-weight:800; color:var(--primary);">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="home-coverage-bar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
+          <div style="font-size:13px; font-weight:800; margin-bottom: 6px;">カテゴリ別 正答率</div>
+          <div id="home-category-bars"></div>
+        </div>
+      </div>
+
+      <!-- 過去問道場 1タップ起動ハブ -->
+      <div class="card">
+        <h3 class="card-title">過去問道場 クイック起動</h3>
+        <p class="card-sub" style="margin-bottom: 12px;">外部サイトで本番形式の過去問演習へすぐアクセスできます。</p>
+        <a href="https://www.sc-siken.com/sckakomon.php" target="_blank" rel="noopener noreferrer" class="hub-link">
+          <div>
+            <div style="font-size:14px; font-weight:800;">SC 過去問道場（科目A-2）</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">情報処理安全確保支援士 専門問題</div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://www.ap-siken.com/apkakomon.php" target="_blank" rel="noopener noreferrer" class="hub-link">
+          <div>
+            <div style="font-size:14px; font-weight:800;">AP 過去問道場（科目A-1対策）</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">応用情報技術者 午前（IT共通知識）</div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+      <!-- クイック学習ログ記録 -->
+      <div class="card">
+        <h3 class="card-title">クイック学習ログ記録</h3>
+        <p class="card-sub" style="margin-bottom: 12px;">過去問道場などで解いた問題数や学習時間を記録します。</p>
+        <div class="grid-2" style="margin-bottom: 10px;">
+          <div>
+            <label class="form-label" for="log-subject">科目</label>
+            <select id="log-subject" class="form-control">
+              <option value="SC 科目A-2">SC 科目A-2</option>
+              <option value="AP 科目A-1">AP 科目A-1</option>
+              <option value="SC 科目B">SC 科目B</option>
+              <option value="その他学習">その他学習</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="log-count">解いた問題数</label>
+            <input type="number" id="log-count" class="form-control" min="1" max="500" value="10" />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom: 12px;">
+          <div>
+            <label class="form-label" for="log-minutes">学習時間（分）</label>
+            <input type="number" id="log-minutes" class="form-control" min="1" max="600" value="15" />
+          </div>
+          <div>
+            <label class="form-label" for="log-note">ひとことメモ（任意）</label>
+            <input type="text" id="log-note" class="form-control" placeholder="例：R6春 問1〜10" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" onclick="addQuickLog()">学習ログを記録する</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 2: ミニ演習
+    ========================================== -->
+    <section id="tab-quiz" class="section-stack hidden">
+
+      <!-- 演習セットアップ画面 -->
+      <div id="quiz-setup-view" class="section-stack">
+        <div class="card">
+          <div class="flex-between" style="margin-bottom: 12px;">
+            <div>
+              <h2 class="card-title">内蔵ミニ演習バンク</h2>
+              <p class="card-sub" id="quiz-bank-subtitle">内蔵100問＋自作0問</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" onclick="openCustomQuestionModal()">＋ 自作問題</button>
+          </div>
+
+          <!-- メインボタン -->
+          <button type="button" class="btn btn-primary btn-block" style="margin-bottom: 16px;" onclick="quickStartRandom15()">
+            全問題からランダム15問をスタート
+          </button>
+
+          <!-- カテゴリ選択 -->
+          <div style="margin-bottom: 14px;">
+            <label class="form-label" for="quiz-category-select">1. 出題カテゴリ</label>
+            <select id="quiz-category-select" class="form-control" onchange="updateQuizStartInfo()">
+              <option value="すべて">全カテゴリ（内蔵100問＋自作）</option>
+              <option value="暗号・認証・PKI">暗号・認証・PKI（20問）</option>
+              <option value="ネットワーク・インフラ">ネットワーク・インフラ（20問）</option>
+              <option value="マネジメント・CSIRT・法規">マネジメント・CSIRT・法規（20問）</option>
+              <option value="Web・クラウド・AIセキュリティ">Web・クラウド・AIセキュリティ（20問）</option>
+              <option value="科目A-1：IT共通知識">科目A-1：IT共通知識（20問）</option>
+              <option value="自作問題のみ">自作問題のみ</option>
+            </select>
+          </div>
+
+          <!-- 出題モード -->
+          <div style="margin-bottom: 14px;">
+            <label class="form-label">2. 出題モード</label>
+            <div class="grid-2" id="quiz-mode-grid">
+              <button type="button" class="mode-card active" data-mode="random15" onclick="selectQuizMode('random15')">
+                <div class="mode-card-title">ランダム 15問</div>
+                <div class="mode-card-desc">標準セッション</div>
+              </button>
+              <button type="button" class="mode-card" data-mode="weak15" onclick="selectQuizMode('weak15')">
+                <div class="mode-card-title">苦手優先 15問</div>
+                <div class="mode-card-desc">未回答・誤答を優先</div>
+              </button>
+              <button type="button" class="mode-card" data-mode="random5" onclick="selectQuizMode('random5')">
+                <div class="mode-card-title">ランダム 5問</div>
+                <div class="mode-card-desc">サクッと2〜3分</div>
+              </button>
+              <button type="button" class="mode-card" data-mode="random10" onclick="selectQuizMode('random10')">
+                <div class="mode-card-title">ランダム 10問</div>
+                <div class="mode-card-desc">中くらいの演習</div>
+              </button>
+              <button type="button" class="mode-card full-span" data-mode="all" onclick="selectQuizMode('all')">
+                <div class="mode-card-title">対象を全問通し</div>
+                <div class="mode-card-desc">選択カテゴリの全問題を順番に解く</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- 選択肢シャッフル -->
+          <div class="switch-row" style="margin-bottom: 14px;">
+            <div>
+              <div style="font-size:13px; font-weight:700;">選択肢のシャッフル</div>
+              <div style="font-size:11px; color:var(--text-muted);">位置暗記を防ぎ理解度を定着</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-shuffle-options" checked onchange="toggleShuffleOptions()" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <p id="quiz-target-info" style="text-align:center; font-size:12px; font-weight:700; color:var(--text-muted); margin:0 0 10px;">出題予定：15問</p>
+          <button type="button" class="btn btn-dark btn-block" onclick="startQuizSession()">この条件で演習をスタート</button>
+        </div>
+      </div>
+
+      <!-- 演習プレイ画面 -->
+      <div id="quiz-play-view" class="section-stack hidden">
+        <div class="card">
+          <div class="flex-between" style="margin-bottom: 8px;">
+            <span id="play-category-tag" class="tag">カテゴリ</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="abortQuizSession()">中断して戻る</button>
+          </div>
+
+          <div class="flex-between" style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">
+            <span id="play-progress-text">第 1 / 15 問</span>
+            <span id="play-score-text">現在正解：0問</span>
+          </div>
+          <div class="progress-track" style="margin-bottom: 14px;">
+            <div id="play-progress-bar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <div id="play-question-text" style="font-size:15px; font-weight:700; line-height:1.6; margin-bottom: 16px;"></div>
+
+          <div id="play-options-container"></div>
+
+          <!-- 回答後フィードバック＆全4選択肢解説 -->
+          <div id="play-feedback-area" class="hidden" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);">
+            <div id="play-result-banner" style="padding:10px 12px; border-radius:10px; font-weight:800; font-size:14px; margin-bottom:10px;"></div>
+            <div style="font-size:12px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">全4選択肢の解説</div>
+            <div id="play-explanations-list"></div>
+
+            <div class="grid-2" style="margin-top: 14px;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="addCurrentQuestionToMemo()">用語メモに保存</button>
+              <button type="button" id="play-next-btn" class="btn btn-primary btn-sm" onclick="nextQuizQuestion()">次の問題へ →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 演習結果サマリー画面 -->
+      <div id="quiz-result-view" class="section-stack hidden">
+        <div class="card" style="text-align:center;">
+          <div style="font-size:12px; font-weight:700; color:var(--primary); margin-bottom:4px;">演習完了！</div>
+          <h2 id="result-score-big" style="font-size:32px; font-weight:800; margin:0 0 6px;">0 / 15 問</h2>
+          <p id="result-rate-text" class="card-sub" style="margin-bottom: 16px;">正答率 0%</p>
+          <div class="grid-2">
+            <button type="button" class="btn btn-secondary" onclick="showQuizSetup()">設定へ戻る</button>
+            <button type="button" class="btn btn-primary" onclick="startQuizSession()">もう一度挑戦</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">間違えた問題の復習</h3>
+          <p class="card-sub" style="margin-bottom: 10px;">今回のセッションで誤答した問題の一覧です。</p>
+          <div id="result-wrong-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 3: 用語メモ
+    ========================================== -->
+    <section id="tab-memo" class="section-stack hidden">
+      <div class="card">
+        <div class="flex-between" style="margin-bottom: 12px;">
+          <div>
+            <h2 class="card-title">用語メモ帳</h2>
+            <p class="card-sub">暗記モードで赤シート風に復習できます</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openMemoModal()">＋ 追加</button>
+        </div>
+
+        <div class="switch-row" style="margin-bottom: 12px;">
+          <div>
+            <div style="font-size:13px; font-weight:700;">暗記モード（解説を隠す）</div>
+            <div style="font-size:11px; color:var(--text-muted);">タップした項目だけ解説を表示</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-memorize-mode" onchange="renderMemos()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <input type="text" id="memo-search-input" class="form-control" placeholder="キーワード検索..." oninput="renderMemos()" />
+          <select id="memo-category-filter" class="form-control" onchange="renderMemos()">
+            <option value="すべて">すべてのカテゴリ</option>
+            <option value="暗号・認証・PKI">暗号・認証・PKI</option>
+            <option value="ネットワーク・インフラ">ネットワーク・インフラ</option>
+            <option value="マネジメント・CSIRT・法規">マネジメント・CSIRT・法規</option>
+            <option value="Web・クラウド・AIセキュリティ">Web・クラウド・AIセキュリティ</option>
+            <option value="科目A-1：IT共通知識">科目A-1：IT共通知識</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="memo-list-container" class="section-stack"></div>
+    </section>
+
+    <!-- ==========================================
+         TAB 4: 履歴・設定
+    ========================================== -->
+    <section id="tab-settings" class="section-stack hidden">
+
+      <!-- 自作問題管理 -->
+      <div class="card">
+        <div class="flex-between" style="margin-bottom: 10px;">
+          <div>
+            <h2 class="card-title">自作問題の管理（<span id="settings-custom-count">0</span>問）</h2>
+            <p class="card-sub">過去問道場で間違えた問題を追加して復習できます</p>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" onclick="openCustomQuestionModal()">＋ 追加</button>
+        </div>
+        <div id="settings-custom-list"></div>
+      </div>
+
+      <!-- データバックアップ＆復元 -->
+      <div class="card">
+        <h2 class="card-title">データバックアップ・復元（JSON）</h2>
+        <p class="card-sub" style="margin-bottom: 12px;">学習ログ・正誤履歴・用語メモ・自作問題を丸ごと保存できます。</p>
+        <div class="grid-2" style="margin-bottom: 8px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copyBackupJson()">JSONをコピー</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="downloadBackupJson()">ファイル保存</button>
+        </div>
+        <button type="button" class="btn btn-soft btn-block btn-sm" onclick="openImportModal()">JSONからデータを復元（インポート）</button>
+      </div>
+
+      <!-- 学習履歴一覧 -->
+      <div class="card">
+        <h2 class="card-title">最近の学習ログ</h2>
+        <p class="card-sub" style="margin-bottom: 10px;">直近20件の記録を表示しています。</p>
+        <div id="settings-log-list"></div>
+      </div>
+
+      <!-- 成績リセット -->
+      <div class="card" style="border-color: var(--danger-border);">
+        <h2 class="card-title" style="color: var(--danger-text);">成績データのリセット</h2>
+        <p class="card-sub" style="margin-bottom: 12px;">ミニ演習の正誤履歴と学習ログを初期化します（自作問題と用語メモは残ります）。</p>
+        <button type="button" class="btn btn-danger-soft btn-block btn-sm" onclick="openResetConfirmModal()">成績・学習ログをリセットする</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 固定ボトムナビゲーション -->
+  <nav class="bottom-nav" aria-label="メインナビゲーション">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>ホーム</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="quiz" onclick="switchTab('quiz')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>ミニ演習</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="memo" onclick="switchTab('memo')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>用語メモ</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>履歴・設定</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 汎用モーダル -->
+  <div id="app-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+    <div class="modal-panel" id="app-modal-content"></div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="app-toast" class="toast hidden"></div>
+
+  <script>
+    // =========================================================================
+    // 1. カテゴリ定義 ＆ 内蔵100問データベース（5カテゴリ × 各20問）
+    // =========================================================================
+    const CATEGORIES = [
+      '暗号・認証・PKI',
+      'ネットワーク・インフラ',
+      'マネジメント・CSIRT・法規',
+      'Web・クラウド・AIセキュリティ',
+      '科目A-1：IT共通知識'
+    ];
+
+    // [id, category, question, [[optText, optDesc], ...4], answerIndex, memoTerm, memoDesc]
+    const RAW_QUIZ_DATA = [
+      // ==================== 1. 暗号・認証・PKI (20問) ====================
+      ['b01', 0, 'TLS 1.3において、将来のサーバ秘密鍵漏えい時にも過去の暗号通信が復号されない性質（PFS）を実現するために必須とされている鍵交換方式はどれか。', [
+        ['ECDHE（一時的楕円曲線ディフィー・ヘルマン鍵共有）', 'セッションごとに一時鍵を生成し破棄するため、長期秘密鍵が漏えいしても過去の通信を復号できない（PFS）。'],
+        ['RSA鍵交換', 'クライアントが生成したプリマスターシークレットをサーバの公開鍵で暗号化する方式。PFSを満たさないためTLS 1.3で廃止された。'],
+        ['AES-ECB', '共通鍵暗号のブロック暗号利用モードであり鍵交換方式ではない。同じ平文が同じ暗号文になる弱点がある。'],
+        ['HMAC-SHA256', 'メッセージ認証コード（改ざん検知）の方式であり、鍵交換プロトコルではない。']
+      ], 0, 'PFS（前方秘匿性）とECDHE', 'セッションごとに使い捨て鍵で鍵共有（ECDHE）を行い、将来の秘密鍵漏えいから過去通信を守る性質。'],
+
+      ['b02', 0, '公開鍵暗号方式を用いて「デジタル署名」を作成する際、送信者がハッシュ値の暗号化（署名生成）に使用する鍵と、受信者が検証に使用する鍵の組合せはどれか。', [
+        ['生成：送信者の秘密鍵 ／ 検証：送信者の公開鍵', '送信者本人のみが持つ秘密鍵で署名し、誰でも入手できる送信者の公開鍵で検証することで本人性と非改ざんを証明する。'],
+        ['生成：受信者の公開鍵 ／ 検証：受信者の秘密鍵', 'これは「暗号化通信（機密性確保）」を行う際の鍵の組合せである。'],
+        ['生成：送信者の公開鍵 ／ 検証：送信者の秘密鍵', '公開鍵で署名すると誰でも偽造できてしまい、署名として成立しない。'],
+        ['生成：共通鍵 ／ 検証：共通鍵', '共通鍵を使うのはMAC（メッセージ認証コード）であり、第三者に対する否認防止性がない。']
+      ], 0, 'デジタル署名の鍵の組合せ', '署名生成＝送信者の秘密鍵、署名検証＝送信者の公開鍵。暗号化（受信者の公開鍵）と混同しないこと。'],
+
+      ['b03', 0, 'ブロック暗号の利用モードのうち、暗号化と同時にデータの完全性・認証（改ざん検知）も提供できる認証付き暗号（AEAD）モードはどれか。', [
+        ['GCM（Galois/Counter Mode）', 'CTRモードによる高速な並列暗号化と、GHASHによる認証タグ生成を同時に行う代表的なAEADモード。TLS 1.3で標準採用。'],
+        ['ECB（Electronic Codebook）', '各ブロックを独立して暗号化するため、同一平文ブロックが同一暗号文になりパターンが推測されやすい。'],
+        ['CBC（Cipher Block Chaining）', '前の暗号ブロックとXORをとる方式だが、単体では改ざん検知機能を持たずパディングオラクル攻撃のリスクがある。'],
+        ['CTR（Counter）', 'カウンタ値を暗号化して平文とXORをとる高速な方式だが、単体では認証（改ざん検知）機能を持たない。']
+      ], 0, 'GCM（認証付き暗号：AEAD）', '機密性（暗号化）と完全性（改ざん検知）を同時に実現するブロック暗号利用モード。'],
+
+      ['b04', 0, 'デジタル証明書の失効状態を確認する仕組みのうち、Webサーバ側が認証局（CA）から定期的にOCSP応答を取得・キャッシュし、TLSハンドシェイク時にクライアントへ提示する方式はどれか。', [
+        ['OCSPステープリング', 'クライアントが直接CAへ問い合わせる必要がなくなり、通信遅延の削減とプライバシー保護（閲覧サイトの秘匿）を両立できる。'],
+        ['CRL（証明書失効リスト）', '失効した全証明書の一覧をダウンロードする方式。リストが肥大化しやすくリアルタイム性に劣る。'],
+        ['HSTS', 'ブラウザに対して該当ドメインへの接続を常にHTTPSに強制するHTTPレスポンスヘッダ。'],
+        ['DNSSEC', 'DNS応答にデジタル署名を付与してDNSキャッシュポイズニングを防ぐ仕組み。']
+      ], 0, 'OCSPステープリング', 'WebサーバがCAから取得したOCSP応答をTLSハンドシェイクに添付してクライアントへ渡す方式。'],
+
+      ['b05', 0, 'FIDO2 / WebAuthn（パスキー）による認証が、フィッシング攻撃に対して極めて高い耐性を持つ根本的な理由はどれか。', [
+        ['認証器がアクセス先のオリジン（ドメイン）を厳密に検証し、正規ドメインに紐づく秘密鍵でしか署名を行わないため', '偽サイト（フィッシングドメイン）ではオリジンが一致しないため、認証器が署名を拒否し認証情報が送信されない。'],
+        ['6桁のワンタイムパスワードを30秒ごとに自動生成するため', 'TOTPは偽サイトに入力してしまうとリアルタイムで中継・悪用される（AiTM攻撃）ためフィッシング耐性は不十分。'],
+        ['パスワードをSHA-256でハッシュ化して送信するため', '偽サイトへ入力した時点で認証情報が窃取される点は変わらない。'],
+        ['SMSで認証コードを送信するため', 'SMS認証もフィッシングサイトへの入力やSIMスワップ攻撃に脆弱である。']
+      ], 0, 'FIDO2 / パスキーのフィッシング耐性', '公開鍵暗号とオリジン（ドメイン）バインディングにより、正規サイト以外では署名が生成されない。'],
+
+      ['b06', 0, 'SAML 2.0を用いたWebシングルサインオン（SSO）において、利用者の認証を行い、認証済みであることを証明する「SAMLアサーション」を発行する役割はどれか。', [
+        ['IdP（Identity Provider）', 'ユーザのID管理と本人認証を担い、デジタル署名付きのSAMLアサーションを発行する。'],
+        ['SP（Service Provider）', 'クラウドサービス等の業務アプリ側。IdPから受け取ったアサーションを検証してログインを許可する。'],
+        ['RA（登録局）', 'PKIにおいて証明書発行申請者の本人確認を行い、CAへ発行を依頼する機関。'],
+        ['KDC（鍵配布センター）', 'Kerberos認証においてTGTやサービスチケットを発行するサーバ。']
+      ], 0, 'SAML 2.0（IdP と SP）', 'IdPがユーザを認証してアサーションを発行し、SPがそれを検証してサービスを提供する。'],
+
+      ['b07', 0, 'OAuth 2.0の認可コードグラントにおいて、モバイルアプリやSPAなどのパブリッククライアントで「認可コード横取り攻撃」を防ぐために併用される拡張仕様はどれか。', [
+        ['PKCE（Proof Key for Code Exchange）', 'クライアントが生成したcode_verifierのハッシュ（code_challenge）を認可要求に含め、トークン交換時にverifierを提示して同一クライアントであることを証明する。'],
+        ['Basic認証', 'IDとパスワードをBase64エンコードしてAuthorizationヘッダで送る単純な認証方式。'],
+        ['クライアントシークレットのソースコード埋め込み', 'パブリッククライアントでは逆コンパイル等でシークレットが容易に抽出されるため安全ではない。'],
+        ['インプリシットグラント', 'アクセストークンをURLフラグメントで直接返す旧方式。漏えいリスクが高く現在は非推奨。']
+      ], 0, 'OAuth 2.0 + PKCE', 'code_verifierとcode_challengeを用いて認可コードの横取りを防ぐ拡張仕様。現在は全クライアントで推奨。'],
+
+      ['b08', 0, '量子コンピュータの実用化によってRSAや楕円曲線暗号が解読されるリスク（Harvest Now, Decrypt Later等）に備え、NIST等で標準化が進められている暗号方式の総称はどれか。', [
+        ['耐量子計算機暗号（PQC：Post-Quantum Cryptography）', '格子問題など量子コンピュータでも効率的に解けない数学的問題に基づく新しい公開鍵暗号（ML-KEM、ML-DSA等）。'],
+        ['ストリーム暗号', '1ビットまたは1バイト単位で鍵ストリームとXORをとる共通鍵暗号方式。'],
+        ['ハイブリッド暗号', 'データ本体を共通鍵暗号、共通鍵を公開鍵暗号で暗号化する従来からの組み合わせ方式。'],
+        ['ステガノグラフィ', '画像や音声ファイルの中に秘密データを視覚・聴覚的に分からないよう埋め込む隠蔽技術。']
+      ], 0, '耐量子計算機暗号（PQC）', '量子コンピュータのショアのアルゴリズムでも解読困難な次世代暗号。ML-KEM（旧Kyber）等が標準化。'],
+
+      ['b09', 0, 'バイオメトリクス（生体認証）の評価指標において、本人を誤って拒否してしまう確率（FRR）と、他人を誤って受け入れてしまう確率（FAR）が等しくなる点を示す指標はどれか。', [
+        ['EER（Equal Error Rate：等価エラー率）', 'しきい値を調整してFRRとFARが一致する値。EERが低いほど生体認証システムの総合精度が高い。'],
+        ['MTBF（平均故障間隔）', 'システムが故障してから次に故障するまでの平均稼働時間。信頼性の指標。'],
+        ['RPO（目標復旧時点）', '障害発生時にどの時点のデータまで復旧させるかを示すBCP/DRの指標。'],
+        ['CVSS（共通脆弱性評価システム）', 'ソフトウェアの脆弱性の深刻度を0.0〜10.0のスコアで評価する基準。']
+      ], 0, '生体認証（FRR / FAR / EER）', 'FRR（本人拒否率）とFAR（他人受入率）はトレードオフ。両者が交差する値がEER（低いほど高精度）。'],
+
+      ['b10', 0, 'データ本体は高速な共通鍵暗号で暗号化し、その共通鍵のみを受信者の公開鍵で暗号化して安全に配送する方式はどれか。', [
+        ['ハイブリッド暗号方式', '公開鍵暗号の「鍵配送が安全だが処理が遅い」弱点と、共通鍵暗号の「高速だが鍵配送が難しい」弱点を補い合う方式。'],
+        ['共通鍵暗号方式のみ', '事前に安全な経路で鍵を共有する「鍵配送問題」が生じる。'],
+        ['ワンタイムパッド', '平文と同じ長さの真の乱数鍵を1回限り使う理論上解読不能な暗号だが、鍵配送コストが極めて高い。'],
+        ['ディフィー・ヘルマン鍵共有のみ', '鍵を安全に共有するプロトコルであり、データ本体の暗号化方式ではない。']
+      ], 0, 'ハイブリッド暗号方式', 'データ本体＝共通鍵暗号、共通鍵の配送＝公開鍵暗号。S/MIMEやPGP等で広く利用。'],
+
+      ['b11', 0, '楕円曲線暗号（ECC）が、同等の安全性を確保するRSA暗号と比較して持つ主な利点はどれか。', [
+        ['より短い鍵長で同等の暗号強度を実現でき、処理負荷や通信量を抑えられる', 'RSA 3072ビットと同等の強度をECC 256ビット程度で実現でき、モバイル機器やIoT、TLS通信に適している。'],
+        ['共通鍵暗号であるため鍵配送問題が発生しない', '誤り。ECCは公開鍵暗号方式の一種である。'],
+        ['量子コンピュータのショアのアルゴリズムに対して完全に安全である', '誤り。ECCもRSAと同様に量子コンピュータで多項式時間に解読される。'],
+        ['ハッシュ関数を使わずにメッセージの圧縮ができる', '誤り。データ圧縮技術ではない。']
+      ], 0, '楕円曲線暗号（ECC）', 'RSAより大幅に短い鍵長で同等の安全性を確保でき、計算コストや通信量を削減できる公開鍵暗号。'],
+
+      ['b12', 0, 'Kerberos認証（Active Directory等で利用）において、利用者が最初に認証サーバ（AS）から取得し、以降の各サービス用チケット発行時に提示するチケットはどれか。', [
+        ['TGT（Ticket Granting Ticket）', '初回ログイン時にASから発行されるチケット。これをTGSに提示することでパスワード再入力なしに各サービスチケットを得る。'],
+        ['SAMLアサーション', 'SAML 2.0のWeb SSOでIdPが発行するXML形式の認証情報。'],
+        ['リフレッシュトークン', 'OAuth 2.0 / OIDCでアクセストークンを再発行するためのトークン。'],
+        ['セッションCookie', 'WebブラウザとWebサーバ間で状態管理に使うHTTPヘッダ情報。']
+      ], 0, 'Kerberos認証（TGT）', '初回認証でASからTGTを取得し、以降はTGSへTGTを提示してサービスチケットを受け取る仕組み。'],
+
+      ['b13', 0, 'ある命題（秘密の値を知っていること等）が真であることを、その秘密の値そのものを一切相手に開示せずに証明できる暗号プロトコルはどれか。', [
+        ['ゼロ知識証明（Zero-Knowledge Proof）', '秘密情報の中身を明かすことなく、自分が正しい知識・条件を満たしていることだけを検証者へ数学的に証明する技術。'],
+        ['ブラインド署名', '署名者に文書の中身を見せずにデジタル署名をもらう技術。電子投票等に利用される。'],
+        ['秘密分散法', '秘密データを複数のシェアに分割し、一定数（閾値）以上が集まったときのみ復元できる技術。'],
+        ['リング署名', 'グループ内の誰か1人が署名したことは証明できるが、具体的に誰が署名したかを特定できない署名方式。']
+      ], 0, 'ゼロ知識証明', '秘密情報そのものを一切伝えずに、自分がその秘密を知っていることだけを証明する暗号プロトコル。'],
+
+      ['b14', 0, 'PKIにおいて、デジタル証明書の秘密鍵を安全に保管し、鍵の生成や署名演算を耐タンパ性のある専用ハードウェア内部で完結させる装置はどれか。', [
+        ['HSM（Hardware Security Module）', '暗号鍵の安全な生成・保管・演算を行う専用ハードウェア。秘密鍵を外部に取り出せない構造と耐タンパ性を備える。'],
+        ['SIEM', 'ログの一元収集・相関分析を行うセキュリティ監視システム。'],
+        ['WAF', 'WebアプリケーションへのHTTP攻撃を検知・遮断するファイアウォール。'],
+        ['RADIUSサーバ', 'ネットワークアクセス時の認証・認可・課金（AAA）を行うサーバ。']
+      ], 0, 'HSM', '耐タンパ性を持ち、暗号鍵の生成・保管・署名演算をハードウェア内部で完結させる専用装置。'],
+
+      ['b15', 0, 'デジタル証明書に含まれる「認証局（CA）のデジタル署名」をクライアントが検証する際に使用する鍵はどれか。', [
+        ['認証局（CA）の公開鍵', 'CAが自身の秘密鍵で証明書に署名しているため、クライアントは信頼済みストアに格納されたCAの公開鍵で検証する。'],
+        ['Webサーバの公開鍵', 'Webサーバの公開鍵は証明書の中に格納されている検証対象のデータ側である。'],
+        ['Webサーバの秘密鍵', 'サーバの秘密鍵は外部に公開されないためクライアントは持っていない。'],
+        ['認証局（CA）の秘密鍵', 'CAの秘密鍵は厳重に秘匿されており、署名生成時にCAのみが使用する。']
+      ], 0, '証明書の検証鍵', '証明書への署名は「CAの秘密鍵」で作られるため、検証にはブラウザ等に事前登録された「CAの公開鍵」を使う。'],
+
+      ['b16', 0, 'OpenID Connect（OIDC）において、OAuth 2.0のアクセストークンに加えて発行され、ユーザの認証情報をJWT形式で格納するトークンはどれか。', [
+        ['IDトークン', 'OIDCで定義されたJWT形式のトークン。発行者（iss）、ユーザ識別子（sub）、有効期限（exp）等が含まれ署名で検証する。'],
+        ['リフレッシュトークン', '期限切れのアクセストークンを再取得するためのトークン。'],
+        ['認可コード', 'トークンエンドポイントでトークンと交換するための使い捨てコード。'],
+        ['CSRFトークン', 'フォーム送信が正規画面からの操作であることを検証するためのランダム値。']
+      ], 0, 'OpenID Connect（IDトークン）', 'OAuth 2.0（認可）を拡張して認証を行う仕様。本人確認情報をJWT形式の「IDトークン」で発行する。'],
+
+      ['b17', 0, '暗号学的ハッシュ関数に求められる性質のうち、「異なる2つの入力メッセージから同一のハッシュ値が生成される組を見つけ出すことが計算量的に困難である性質」はどれか。', [
+        ['強衝突耐性（衝突困難性）', '任意の異なる2つの入力でハッシュ値が一致するペアを見つけることが困難な性質。MD5やSHA-1はこの性質が破られている。'],
+        ['原像計算困難性（一方向性）', 'あるハッシュ値hから、元の入力xを逆算することが困難な性質。'],
+        ['前方秘匿性（PFS）', '将来の秘密鍵漏えい時に過去の暗号通信が復号されない性質。'],
+        ['否認防止性', '送信者が後から送信事実を否定できない性質。']
+      ], 0, 'ハッシュ関数の強衝突耐性', '異なる2入力から同じハッシュ値となる組を見つけにくい性質。SHA-256以上の利用が推奨される。'],
+
+      ['b18', 0, 'クライアント証明書を用いた「相互TLS認証（mTLS）」の導入によって得られる主なセキュリティ効果はどれか。', [
+        ['サーバの正当性だけでなく、接続元クライアント（端末・マイクロサービス）の正当性も証明書で厳格に検証できる', '許可されたクライアント証明書を持つ端末以外のアクセスをTLS層で遮断でき、ゼロトラストやAPI間通信の保護に有効。'],
+        ['サーバ証明書の発行・更新作業を不要にできる', '誤り。サーバ証明書とクライアント証明書の双方が必要になる。'],
+        ['SQLインジェクション攻撃を自動的に無害化できる', '誤り。mTLSは通信路の暗号化と相互認証であり、アプリ層の脆弱性対策ではない。'],
+        ['パスワードの長さを4文字以下に短縮しても安全になる', '誤り。パスワード管理要件とは無関係。']
+      ], 0, '相互TLS認証（mTLS）', 'サーバ証明書に加えクライアント証明書も検証するTLS方式。正規端末・正規サービスのみ接続許可できる。'],
+
+      ['b19', 0, 'タイムスタンプ局（TSA）が発行する「タイムスタンプ」によって証明できる事実として、最も適切なものはどれか。', [
+        ['その電子データがある時刻に確実に存在していたこと（存在証明）と、その時刻以降に改ざんされていないこと（非改ざん証明）', 'データのハッシュ値と正確な時刻情報をTSAの秘密鍵で署名することで、長期的な証拠能力を担保する。'],
+        ['その電子データの作成者が日本国籍を有すること', '誤り。作成者の本人確認は電子証明書の役割であり、タイムスタンプは時刻と非改ざんを証明する。'],
+        ['その電子データが暗号化されて第三者に読めないこと', '誤り。タイムスタンプ自体はデータ本体を暗号化しない。'],
+        ['その電子データにマルウェアが含まれていないこと', '誤り。マルウェア検査は行わない。']
+      ], 0, 'タイムスタンプ（TSA）', '「ある時刻に存在したこと」と「それ以降改ざんされていないこと」を第三者機関（TSA）が証明する仕組み。'],
+
+      ['b20', 0, 'パスワードをデータベースへ安全に保存するためのハッシュ化アルゴリズムとして、計算コストとメモリ使用量を意図的に大きく設計し、GPU等による総当たり攻撃に高い耐性を持つものはどれか。', [
+        ['Argon2（または bcrypt / scrypt）', 'パスワードハッシュ専用アルゴリズム。ソルト付与と高い計算・メモリ負荷によりオフラインでの高速クラッキングを抑止する。'],
+        ['MD5', '計算が非常に高速で衝突耐性も破られているため、パスワード保存には絶対に使用してはならない。'],
+        ['Base64', 'バイナリをテキストへ変換するエンコード方式であり、暗号化でもハッシュでもない。'],
+        ['AES-128-ECB', '復号可能な共通鍵暗号方式であり、ハッシュ化ではない。']
+      ], 0, 'パスワード保存（Argon2 / bcrypt）', 'ソルトを付与し、計算・メモリ負荷の高い専用アルゴリズム（Argon2id、bcrypt等）でハッシュ化して保存する。'],
+
+      // ==================== 2. ネットワーク・インフラ (20問) ====================
+      ['b21', 1, '送信ドメイン認証技術において、DNSのTXTレコードに「正規の送信元メールサーバのIPアドレス」を登録し、受信側で送信元IPと照合してなりすましを検知する仕組みはどれか。', [
+        ['SPF（Sender Policy Framework）', 'エンベロープFromのドメインのDNS（TXTレコード）に送信元IPを記述し、受信側が接続元IPと一致するか検証する。'],
+        ['DKIM（DomainKeys Identified Mail）', 'メールヘッダ・本文に送信側の秘密鍵で電子署名を付与し、DNS上の公開鍵で改ざんと送信元を検証する仕組み。'],
+        ['DMARC', 'SPFとDKIMの認証結果に基づき、認証失敗メールの扱い（拒否・隔離等）をポリシー指定しレポートを受け取る仕組み。'],
+        ['STARTTLS', 'SMTP通信の途中で平文からTLS暗号化通信へアップグレードする仕組み。']
+      ], 0, 'SPF / DKIM / DMARC', 'SPF＝IPアドレス検証、DKIM＝電子署名検証、DMARC＝SPF/DKIM失敗時のポリシー指定とレポート。'],
+
+      ['b22', 1, 'DNSの応答にデジタル署名を付与することで、キャッシュDNSサーバへの偽応答の注入（DNSキャッシュポイズニング）を検知・防止する仕組みはどれか。', [
+        ['DNSSEC', 'ゾーン情報にデジタル署名（RRSIG）を付与し、ルートゾーンからの信頼の連鎖でDNS応答の正当性を検証する。'],
+        ['DNS over HTTPS（DoH）', 'クライアントとリゾルバ間のDNSクエリをHTTPSで暗号化して盗聴・改ざんを防ぐ仕組み。'],
+        ['オープンリゾルバ', '外部の誰からの再帰問い合わせにも応答してしまう危険な設定のDNSサーバ。DNSアンプ攻撃に悪用される。'],
+        ['逆引きDNS', 'IPアドレスからドメイン名を引く仕組み。']
+      ], 0, 'DNSSEC vs DoH/DoT', 'DNSSEC＝DNS応答の真正性検証（キャッシュポイズニング対策）。DoH/DoT＝通信経路の暗号化（盗聴対策）。'],
+
+      ['b23', 1, '境界型防御の限界を踏まえ、「社内ネットワークであっても一切信頼せず、すべてのアクセス要求に対して毎回ユーザ・端末・コンテキストを検証する」セキュリティモデルはどれか。', [
+        ['ゼロトラスト（Zero Trust Architecture）', '「Never Trust, Always Verify」を原則とし、認証・認可・端末健全性チェック・最小権限アクセスを動的に適用する。'],
+        ['DMZ（非武装地帯）', '外部公開サーバを社内LANから隔離して配置する従来の境界型ネットワーク構成。'],
+        ['エアギャップ', '重要システムを物理的に外部ネットワークから完全遮断する対策。'],
+        ['プロキシARP', 'ルータが別セグメントの端末の代理でARP応答を返す機能。']
+      ], 0, 'ゼロトラストアーキテクチャ', 'ネットワークの内外を問わず一切信頼せず、すべてのアクセスごとに本人・端末・権限を検証するモデル。'],
+
+      ['b24', 1, 'エンドポイント（PC・サーバ）上のプロセス挙動やファイル操作を常時監視し、マルウェア感染等の不審な動きを検知した際に端末隔離や原因調査を行うセキュリティ製品はどれか。', [
+        ['EDR（Endpoint Detection and Response）', '従来のアンチウイルス（EPP）をすり抜けた未知の脅威の侵入後を想定し、検知・封じ込め・フォレンジックを支援する。'],
+        ['EPP（Endpoint Protection Platform）', 'マルウェアの侵入そのものを防ぐ事前防御（シグネチャ検知・振る舞い検知等）を担う製品。'],
+        ['WAF', 'WebアプリケーションへのHTTP攻撃を検知・遮断する製品。'],
+        ['DLP（Data Loss Prevention）', '機密情報の外部持ち出し（メール添付・USB書出等）を検知・ブロックする製品。']
+      ], 0, 'EPP と EDR の違い', 'EPP＝侵入前の防御（アンチウイルス等）。EDR＝侵入後の検知・端末隔離・原因調査（事後対応）。'],
+
+      ['b25', 1, '企業内の複数システム（FW、プロキシ、AD、EDR等）からログを一元収集し、ルールや脅威インテリジェンスに基づき相関分析してインシデントをリアルタイム検知する仕組みはどれか。', [
+        ['SIEM（Security Information and Event Management）', '異なる機器のログを統合・正規化して相関分析し、単一ログでは見えない攻撃チェーンを検知する。'],
+        ['SOAR', 'SIEM等が検知したアラートに対し、プレイブックに基づき端末隔離やチケット起票などの対応を自動化する仕組み。'],
+        ['SOC（Security Operation Center）', '24時間365日体制でSIEM等のアラートを監視・分析する専門組織。'],
+        ['NTP', 'ネットワーク機器間の時刻を同期させるプロトコル（ログの相関分析の前提として重要）。']
+      ], 0, 'SIEM と SOAR', 'SIEM＝ログ一元収集・相関分析・検知。SOAR＝検知後のインシデント対応ワークフローの自動化。'],
+
+      ['b26', 1, 'IEEE 802.1Xを用いた有線・無線LANのポートベース認証において、端末（サプリカント）と認証サーバ（RADIUS等）の間で認証情報を中継・制御する役割（L2スイッチや無線AP）を何と呼ぶか。', [
+        ['オーセンティケータ（Authenticator）', '認証が完了するまで端末の通信を遮断し、RADIUSサーバからの許可応答を受けてポートを開放する。'],
+        ['サプリカント（Supplicant）', 'ネットワークへ接続しようとするクライアント端末側のソフトウェア。'],
+        ['認証サーバ（Authentication Server）', 'ユーザIDや証明書を検証して接続可否を判断するRADIUSサーバ等。'],
+        ['デフォルトゲートウェイ', '別ネットワーク宛てのパケットを転送するルータ。']
+      ], 0, 'IEEE 802.1X の3要素', 'サプリカント（端末）、オーセンティケータ（スイッチ/AP）、認証サーバ（RADIUS）。'],
+
+      ['b27', 1, '無線LANの暗号化規格「WPA3-Personal」において、従来のWPA2-Personalの弱点であったオフライン辞書攻撃（KRACKや4ウェイハンドシェイク盗聴）を防ぐために導入された鍵交換方式はどれか。', [
+        ['SAE（Simultaneous Authentication of Equals）', 'パスワードを用いた安全な鍵交換（Dragonflyハンドシェイク）により、オフライン辞書攻撃を無効化しPFSも実現する。'],
+        ['WEP', 'RC4と短いIVの欠陥により数分で解読される旧規格。使用厳禁。'],
+        ['TKIP', 'WEPの暫定対策としてWPAで導入された方式。脆弱性があり現在は非推奨。'],
+        ['MACアドレスフィルタリング', 'MACアドレスは容易に偽装できるため、単独では十分なセキュリティ対策にならない。']
+      ], 0, 'WPA3-Personal と SAE', 'SAE（Dragonflyハンドシェイク）によりオフライン辞書攻撃を防ぎ、前方秘匿性（PFS）を確保する。'],
+
+      ['b28', 1, 'IPsecの2つの動作モードのうち、拠点間VPN（ルータ間）でよく利用され、元のIPパケット全体（IPヘッダ含む）を暗号化して新しいIPヘッダを付与するモードはどれか。', [
+        ['トンネルモード', '元のIPヘッダも暗号化されるため、内部ネットワークのIPアドレス構成を外部から隠蔽できる。'],
+        ['トランスポートモード', 'IPペイロード部分のみを暗号化し元のIPヘッダをそのまま使う方式。ホスト間（エンドツーエンド）通信に用いられる。'],
+        ['パッシブモード', 'FTPにおいてクライアント側からデータコネクションを張る方式。'],
+        ['ブリッジモード', 'ルータ機能を無効化しL2スイッチとして動作させるモード。']
+      ], 0, 'IPsec（トンネル vs トランスポート）', 'トンネルモード＝元のIPヘッダごと暗号化（拠点間VPN）。トランスポートモード＝ペイロードのみ暗号化（ホスト間）。'],
+
+      ['b29', 1, '攻撃者がUDPプロトコルの送信元IPアドレスを標的のIPに偽装し、小さな問い合わせに対して大きな応答を返すDNSやNTPサーバを踏み台にして標的へ大量トラフィックを送りつける攻撃はどれか。', [
+        ['リフレクション攻撃 / アンプリフィケーション攻撃（DRDoS）', '送信元IP偽装＋応答の増幅（アンプ）を悪用するDDoS攻撃。オープンリゾルバ対策やBCP38（送信元IP検証）が有効。'],
+        ['スローロリス（Slowloris）攻撃', 'HTTPリクエストを極めて遅い速度で送り続け、Webサーバの同時接続枠を枯渇させるアプリ層DoS攻撃。'],
+        ['MITB（Man-in-the-Browser）攻撃', 'ブラウザにマルウェアを感染させ、HTTPS通信の暗号化前・復号後の画面や入力内容を改ざんする攻撃。'],
+        ['サイドチャネル攻撃', '暗号装置の消費電力・処理時間・電磁波などの物理情報から秘密鍵を推測する攻撃。']
+      ], 0, 'DRDoS（リフレクション＆アンプ攻撃）', '送信元IPを標的へ偽装し、DNS/NTP等の大きな応答を増幅させて標的に集中させるDDoS攻撃。'],
+
+      ['b30', 1, '標的型攻撃において、攻撃者が初期侵入に成功した1台の端末から、認証情報を窃取するなどして社内ネットワーク内の他の端末やActive Directoryサーバへ侵入範囲を広げていく活動を何と呼ぶか。', [
+        ['ラテラルムーブメント（横展開）', '内部ネットワークの探索と権限昇格を繰り返しながら、目的の機密サーバへ到達しようとする段階。'],
+        ['エクスフィルトレーション', '窃取した機密データを外部の攻撃者サーバへ持ち出す最終段階の活動。'],
+        ['リコネサンス（偵察）', '攻撃対象となる企業の公開情報やネットワーク構成を事前に調査する初期段階。'],
+        ['フットプリンティング', 'OSINTやポートスキャン等で標的システムの情報を収集する偵察行為。']
+      ], 0, 'ラテラルムーブメント（横展開）', '初期侵入端末から認証情報窃取等を駆使して、社内ネットワークの他端末・サーバへ侵入を広げる活動。'],
+
+      ['b31', 1, 'インターネットの経路制御プロトコルBGPにおいて、不正な経路ハイジャックを防ぐため、IPアドレスブロックの正当な発信元AS番号をデジタル証明書（ROA）で検証する仕組みはどれか。', [
+        ['RPKI（Resource Public Key Infrastructure）', 'IPアドレス割り当て情報とAS番号の対応を電子証明書（ROA）で保証し、不正なBGP経路広告を無効化する。'],
+        ['ARPスプーフィング', 'LAN内で偽のARP応答を送り、通信を盗聴・改ざんする攻撃手法。'],
+        ['STP（Spanning Tree Protocol）', 'L2スイッチ間のループ構成を防ぎブロードキャストストームを防止するプロトコル。'],
+        ['NAT', 'プライベートIPアドレスとグローバルIPアドレスを相互変換する技術。']
+      ], 0, 'RPKI（BGPハイジャック対策）', 'IPブロックと正当なAS番号の対応をROA（電子証明書）で検証し、不正なBGP経路ハイジャックを防ぐ仕組み。'],
+
+      ['b32', 1, 'ネットワーク機能（SD-WAN等）とクラウド型セキュリティ機能（SWG、CASB、FWaaS、ZTNA等）を単一のクラウドプラットフォームへ統合して提供するアーキテクチャはどれか。', [
+        ['SASE（Secure Access Service Edge）', 'リモートワークやクラウド利用を前提に、ネットワーク制御とゼロトラストセキュリティをエッジクラウド上で統合提供する枠組み。'],
+        ['RAID', '複数のHDD/SSDを組み合わせて冗長性や性能を向上させるストレージ技術。'],
+        ['SAN', 'サーバとストレージ装置間を高速に接続する専用ネットワーク。'],
+        ['SNMP', 'ネットワーク機器の状態監視・管理を行うプロトコル。']
+      ], 0, 'SASE', 'SD-WAN等のネットワーク機能と、ZTNA・SWG・CASB等のセキュリティ機能をクラウド上で統合提供する枠組み。'],
+
+      ['b33', 1, 'SSHの「公開鍵認証」でリモートサーバへ安全にログインする際、クライアント側とサーバ側にそれぞれ配置する鍵の組合せとして正しいものはどれか。', [
+        ['クライアント：秘密鍵 ／ サーバ：公開鍵（authorized_keys）', 'クライアントが秘密鍵を厳重に保管し、対応する公開鍵を接続先サーバの ~/.ssh/authorized_keys に登録する。'],
+        ['クライアント：公開鍵 ／ サーバ：秘密鍵', '逆である。サーバ側に秘密鍵を置くと複数クライアントの認証が成立しない。'],
+        ['クライアント：共通鍵 ／ サーバ：共通鍵', 'SSHの公開鍵認証ではなく事前共有鍵方式の説明。'],
+        ['クライアント：CA証明書のみ ／ サーバ：鍵なし', '標準的なSSH公開鍵認証の構成ではない。']
+      ], 0, 'SSH公開鍵認証の鍵配置', 'クライアントに「秘密鍵」、接続先サーバの authorized_keys に「公開鍵」を配置する。'],
+
+      ['b34', 1, 'エンドポイント（EDR）だけでなく、ネットワーク、メール、クラウド、IDなど複数レイヤのデータを横断的に相関分析し、高度な脅威を検知・自動対応する仕組みはどれか。', [
+        ['XDR（Extended Detection and Response）', 'EDRの監視範囲をエンドポイント外（NW・クラウド・メール等）へ拡張し、攻撃チェーン全体を可視化・対応する。'],
+        ['UPS（無停電電源装置）', '停電時に一時的に電力を供給しサーバの安全なシャットダウンを可能にする装置。'],
+        ['KVMスイッチ', '1組のキーボード・モニタ・マウスで複数台のサーバを切り替えて操作する機器。'],
+        ['DHCP', 'ネットワークへ接続した端末へIPアドレス等を自動割り当てするプロトコル。']
+      ], 0, 'XDR', 'EDRに加え、ネットワーク・メール・クラウド等の情報を横断的に相関分析して脅威を検知・対応する仕組み。'],
+
+      ['b35', 1, 'TCPの3ウェイハンドシェイクを悪用し、大量のSYNパケットを送信元IP偽装で送りつけてサーバのハーフオープン接続キューを枯渇させるDoS攻撃に対する代表的な緩和策はどれか。', [
+        ['SYN Cookie', 'SYN受信時にサーバ側で接続状態（メモリ）を保持せず、初期シーケンス番号に暗号学的情報を埋め込んで検証する対策。'],
+        ['エスケープ処理', 'XSSやSQLインジェクションを防ぐためのWebアプリ層の出力処理。'],
+        ['ポートスキャン', 'サーバの開放ポートを調査する行為でありDoS対策ではない。'],
+        ['VLANタギング', 'L2スイッチ上で仮想LANを分割する技術でありSYNフラッド攻撃の直接対策ではない。']
+      ], 0, 'SYNフラッド攻撃とSYN Cookie', '大量のSYNでメモリを枯渇させる攻撃に対し、状態保持せずシーケンス番号で検証する「SYN Cookie」が有効。'],
+
+      ['b36', 1, 'Webサーバの前面にリバースプロキシを配置することによって得られるセキュリティ上のメリットとして、最も適切なものはどれか。', [
+        ['バックエンドのWebサーバのIPアドレスや構成を外部から隠蔽し、TLS終端やアクセス制御を集約できる', '外部からの直接アクセスを遮断し、プロキシ層で認証・WAF・キャッシュ・負荷分散を一元管理できる。'],
+        ['社内PCからインターネットへの閲覧サイトをフィルタリングできる', 'これは「フォワードプロキシ」の役割である。'],
+        ['データベースのSQL文を自動的に正規化できる', '誤り。リバースプロキシはHTTP層の中継でありDB設計には関与しない。'],
+        ['LAN内のMACアドレスを暗号化できる', '誤り。L2のMACアドレス暗号化機能ではない。']
+      ], 0, 'リバースプロキシ vs フォワードプロキシ', 'リバース＝サーバ前面に立ち構成隠蔽・TLS終端・負荷分散。フォワード＝クライアント側でURLフィルタリング等。'],
+
+      ['b37', 1, '攻撃者が意図的に準備したおとりシステム（脆弱なサーバやダミーファイル等）を設置し、攻撃者の侵入手法・マルウェア検体・動向を観測して防御に活かす仕組みはどれか。', [
+        ['ハニーポット（Honeypot）', '攻撃を誘引・観測するためのダミーシステム。早期の侵入検知や未知の攻撃手法の情報収集に用いられる。'],
+        ['サンドボックス', '不審なファイルを隔離された仮想環境で実行し、マルウェアかどうか挙動を解析する仕組み。'],
+        ['シンクホール', 'マルウェアのC&Cサーバ宛てのDNS応答を解析用サーバへ誘導し、感染端末の特定や遮断を行う手法。'],
+        ['ロードバランサ', '複数のサーバへトラフィックを分散させて可用性と性能を高める装置。']
+      ], 0, 'ハニーポット / サンドボックス / シンクホール', 'ハニーポット＝おとりで攻撃観測。サンドボックス＝隔離環境で検体解析。シンクホール＝C&C通信を監視サーバへ誘導。'],
+
+      ['b38', 1, 'L2スイッチの「ポートセキュリティ」や「DAI（Dynamic ARP Inspection）」を導入することで防止できるLAN内部の代表的な攻撃はどれか。', [
+        ['MACフラッディングやARPスプーフィングによる盗聴・中間者攻撃', 'ポートごとのMACアドレス学習数制限や、不正ARPパケット破棄によりL2層での盗聴を防ぐ。'],
+        ['DNSキャッシュポイズニング', 'DNSサーバのキャッシュを汚染するL7の攻撃でありL2機能では防げない。'],
+        ['SQLインジェクション', 'WebアプリとDB間のL7の脆弱性でありL2機能とは無関係。'],
+        ['ランサムウェアのメール添付による感染', 'メールセキュリティやEDRで対策すべき領域。']
+      ], 0, 'L2セキュリティ（DAI / ポートセキュリティ）', 'MAC数制限（ポートセキュリティ）や不正ARP破棄（DAI）によりLAN内の盗聴・中間者攻撃を防ぐ。'],
+
+      ['b39', 1, 'TCPとUDPの比較に関する説明として、最も適切なものはどれか。', [
+        ['TCPはコネクション型で到達確認・再送制御・順序制御を行うが、UDPはコネクションレス型でオーバーヘッドが小さくリアルタイム通信やDNSクエリに適している', 'TCPは信頼性重視（HTTPS、SSH等）、UDPは低遅延・軽量重視（DNS、NTP、VoIP、QUIC等）。'],
+        ['UDPは3ウェイハンドシェイクを行うためTCPより通信開始に時間がかかる', '逆である。3ウェイハンドシェイクを行うのはTCP。'],
+        ['TCPは暗号化が必須だがUDPは暗号化できない', '誤り。どちらもプロトコル単体では暗号化せずTLSやDTLS/QUICを併用する。'],
+        ['HTTP/3はTCP上で動作するプロトコルである', '誤り。HTTP/3はUDPベースのQUICプロトコル上で動作する。']
+      ], 0, 'TCP と UDP', 'TCP＝コネクション型・信頼性重視。UDP＝コネクションレス・低遅延（DNS、VoIP、HTTP/3のQUIC）。'],
+
+      ['b40', 1, '社内ネットワークを部署ごと・用途ごとに仮想的に分割し、ブロードキャストドメインを分離して不要な端末間通信（横展開など）を制限するL2技術はどれか。', [
+        ['VLAN（Virtual LAN）', '物理配線を変えずにスイッチ設定でネットワークを論理分割する技術。セグメンテーションの基本。'],
+        ['DNSラウンドロビン', '複数IPを順番に返して負荷分散するDNSの手法。'],
+        ['プロミスキャスモード', 'NICが自分宛て以外のパケットもすべて取り込む動作モード。'],
+        ['マルチキャスト', '特定グループに属する複数端末へ同時にパケットを配信する通信方式。']
+      ], 0, 'VLAN（ネットワーク分割）', 'L2スイッチ上でブロードキャストドメインを論理分割する技術。感染拡大を防ぐセグメンテーションの基本。'],
+
+      // ==================== 3. マネジメント・CSIRT・法規 (20問) ====================
+      ['b41', 2, '情報セキュリティマネジメントシステム（ISMS）の国際規格「ISO/IEC 27001」において、リスク対応の4つの選択肢に含まれないものはどれか。', [
+        ['リスク無視', 'リスク対応は「低減（対策）」「回避（中止）」「移転/共有（保険・委託）」「保有/受容（容認）」の4つ。根拠なく無視することは認められない。'],
+        ['リスク低減', 'セキュリティ管理策を導入して発生可能性や影響度を下げる対応。'],
+        ['リスク移転（共有）', 'サイバー保険の加入や専門業者への業務委託によりリスクを他者と共有・移転する対応。'],
+        ['リスク回避', 'リスクの原因となる業務やシステム利用そのものを停止・中止する対応。']
+      ], 0, 'リスク対応の4選択肢', '低減（対策）・回避（中止）・移転/共有（保険等）・保有/受容（基準内として容認）の4つ。'],
+
+      ['b42', 2, '組織内でセキュリティインシデントが発生した際、初動対応・被害拡大防止・原因調査・関係者調整・再発防止を主導する専門チームを何と呼ぶか。', [
+        ['CSIRT（Computer Security Incident Response Team）', 'インシデント発生時の司令塔として、技術対応・広報・法務・関係機関（JPCERT/CC等）との連携を担う。'],
+        ['SOC（Security Operation Center）', '日常的なログ監視・脅威検知・アラート分析を担う組織。CSIRTへインシデントをエスカレーションする。'],
+        ['PMO（Project Management Office）', '組織内のプロジェクトマネジメントを横断的に支援・標準化する部門。'],
+        ['DPO（データ保護責任者）', 'GDPR等において個人データの保護・法令遵守を独立して監督する責任者。']
+      ], 0, 'CSIRT と SOC の役割分担', 'SOC＝24時間監視・検知・分析。CSIRT＝インシデント発生時の初動対応・封じ込め・外部連携・再発防止の司令塔。'],
+
+      ['b43', 2, '日本の「個人情報保護法」において、個人データの漏えい等が発生した場合に個人情報保護委員会への報告および本人への通知が義務付けられる要件（4類型）に該当するものはどれか。', [
+        ['不正の目的をもって行われたおそれがある個人データの漏えい（ランサムウェア・不正アクセス等）', '①要配慮個人情報 ②財産的被害のおそれ ③不正の目的（不正アクセス等） ④1,000人超の漏えい のいずれかに該当すると報告・通知義務が生じる。'],
+        ['社内での誤送信（1件のみ・要配慮個人情報や財産的被害なし・即回収済）', '4類型のいずれにも該当しないため法的報告義務の対象外となるケースが多い。'],
+        ['公開済みの企業代表電話番号の誤送信', '個人データに該当しないため報告義務の対象外。'],
+        ['完全に匿名加工された統計データの紛失', '匿名加工情報は個人データではないため原則報告義務の対象外。']
+      ], 0, '個人情報保護法の漏えい報告義務（4類型）', '①要配慮個人情報 ②財産的被害 ③不正目的（サイバー攻撃等） ④1,000人超。速報（3〜5日以内）と確報（30日/60日以内）が必要。'],
+
+      ['b44', 2, '日本の「不正アクセス禁止法」において処罰対象となる行為として、適切なものはどれか。', [
+        ['他人のID・パスワードを無断で入力し、ネットワーク経由でアクセス制御機能のあるサーバへログインする行為', 'なりすましログインやセキュリティホール攻撃、フィッシングによるID/PWの不正取得・保管・提供も処罰対象。'],
+        ['自分が所有・管理するPCのパスワードを忘れて初期化ツールを使う行為', '他人のアクセス制御を侵害していないため対象外。'],
+        ['ネットワークに接続されていないスタンドアロンPCからUSBメモリでデータを盗む行為', 'ネットワーク（電気通信回線）経由でないため不正アクセス禁止法ではなく窃盗罪や不正競争防止法等の対象。'],
+        ['公開Webサイトのトップページをブラウザで閲覧する行為', 'アクセス制御されていない公開領域の閲覧は対象外。']
+      ], 0, '不正アクセス禁止法', 'ネットワーク経由でアクセス制御を突破する行為（なりすまし・脆弱性攻撃）や、他人ID/PWの不正取得・保管・提供を処罰。'],
+
+      ['b45', 2, 'ソフトウェアの脆弱性の深刻度を評価する「CVSS（共通脆弱性評価システム）」において、脆弱性そのものが持つ固有の特性（攻撃元区分、攻撃条件の複雑さ、機密性・完全性・可用性への影響等）を評価する基準はどれか。', [
+        ['基本評価基準（Base Metrics）', '時間や利用環境に依存しない脆弱性固有の深刻度（0.0〜10.0）を算出する基準。NVDやJVN等で公開されるスコアは通常これ。'],
+        ['現状評価基準（Temporal / Threat Metrics）', '攻撃コードの有無や公式パッチの提供状況など、時間経過とともに変化する要素を反映する基準。'],
+        ['環境評価基準（Environmental Metrics）', '自社システムの重要度や既存防御策など、組織固有の環境を踏まえて最終優先度を評価する基準。'],
+        ['SLA（サービスレベル合意書）', 'サービス提供者と利用者間で合意する品質基準（稼働率等）。']
+      ], 0, 'CVSSの3つの評価基準', '基本（固有の深刻度）・現状/脅威（時間変化・攻撃コード有無）・環境（自社システム固有の重要度）。'],
+
+      ['b46', 2, 'インシデント発生後に法的手続きや原因究明のために電子記録を保全・解析する「デジタルフォレンジック」において、揮発性の高いデータから順に収集する原則（Order of Volatility）で最も優先して保全すべきものはどれか。', [
+        ['CPUレジスタ・キャッシュ・メインメモリ（RAM）の内容', '電源を切ると即座に消失するため、ディスクイメージ取得やバックアップよりも先にメモリダンプを取得するのが原則。'],
+        ['HDD/SSD内のファイルシステム', '不揮発性であり電源を切っても残るため、揮発性データ保全の後にビット単位で複製（イメージ取得）する。'],
+        ['遠隔地のバックアップテープ', '最も揮発性が低いため優先度は後になる。'],
+        ['紙に印刷された設定書', '物理媒体であり揮発性はない。']
+      ], 0, 'デジタルフォレンジック（揮発性の順序）', 'メモリ（RAM）やネットワーク接続状態など電源OFFで消える揮発性データを最優先で保全し、ハッシュ値で証拠能力を担保する。'],
+
+      ['b47', 2, '日本の「電子署名法」において、電子文書が「真正に成立したもの（本人の意思に基づき作成された）」と推定されるための要件として正しいものはどれか。', [
+        ['本人だけが行うことができる電子署名（秘密鍵の適切な管理と認証局による本人確認等）が行われていること', '暗号方式と鍵管理の適切性により、本人による署名と推定される（二段の推定）。'],
+        ['PDFファイルにパスワードを設定してメール送信すること', 'パスワード付きPDFは作成者の本人性や非改ざんを法的に証明する電子署名には該当しない。'],
+        ['電子文書の末尾に氏名をテキスト入力すること', '誰でも入力できるため電子署名法の要件を満たさない。'],
+        ['必ず紙に印刷して実印を押印しスキャンすること', '電子署名の要件ではない。']
+      ], 0, '電子署名法', '本人だけが行える電子署名が付与されていれば、その電子文書は本人の意思で真正に成立したものと推定される。'],
+
+      ['b48', 2, 'EUの「GDPR（一般データ保護規則）」において、日本国内に拠点を持つ企業がEU域内の居住者へ商品・サービスを提供し個人データを処理する場合の適用関係として正しいものはどれか。', [
+        ['域外適用により、日本国内の企業であってもGDPRの規制対象となる', 'EU域内に拠点がなくても、EU域内の個人へサービス提供や行動監視を行う場合は域外適用される。'],
+        ['EU域内に支社がない日本企業には一切適用されない', '誤り。域外適用規定がある。'],
+        ['従業員数500人未満の中小企業は完全に免除される', '誤り。規模による全面免除はない。'],
+        ['違反時の制裁金は最大でも100万円程度である', '誤り。最大で2,000万ユーロまたは全世界年間売上高の4%のいずれか高い方という巨額の制裁金がある。']
+      ], 0, 'GDPRの域外適用と制裁金', 'EU域外（日本等）の企業でもEU居住者へサービス提供すれば適用。違反時は最大2,000万ユーロまたは世界売上の4%。'],
+
+      ['b49', 2, 'ソフトウェアに含まれるすべてのコンポーネント（OSSライブラリや依存関係、バージョン等）を機械可読な一覧表としてまとめたもので、サプライチェーンの脆弱性管理に不可欠なものはどれか。', [
+        ['SBOM（Software Bill of Materials：ソフトウェア部品表）', 'Log4jのような重大脆弱性が発生した際、自社製品・システムが影響を受けるか即座に特定するために活用される。'],
+        ['SLSA', 'ソフトウェアのビルド・配布プロセスの改ざんを防ぐためのサプライチェーンセキュリティフレームワーク。'],
+        ['WBS', 'プロジェクトの作業を階層分解した構成図。'],
+        ['RFP', 'システム調達時にベンダーへ提案を求める提案依頼書。']
+      ], 0, 'SBOM（ソフトウェア部品表）', 'ソフトウェアを構成するOSSやライブラリの依存関係・バージョン一覧。脆弱性影響範囲の迅速な特定に不可欠。'],
+
+      ['b50', 2, '日本の「サイバーセキュリティ基本法」に基づき、国のサイバーセキュリティ戦略の推進・調整を行うために内閣に設置されている司令塔組織はどれか。', [
+        ['サイバーセキュリティ戦略本部（事務は内閣サイバーセキュリティセンター：NISCが担当）', '内閣官房長官を本部長とし、国のサイバーセキュリティ政策を総合的・効果的に推進する。'],
+        ['IPA（情報処理推進機構）', '経済産業省所管の独立行政法人。試験実施や脆弱性情報（JVN）の公表、啓発等を担う。'],
+        ['JPCERT/CC', '民間の立場からインシデント対応支援・早期警戒・国際連携を行う一般社団法人。'],
+        ['個人情報保護委員会', '個人情報保護法に基づき個人情報の適正な取扱いを監督する独立行政委員会。']
+      ], 0, 'サイバーセキュリティ基本法（戦略本部・NISC）', '内閣に「サイバーセキュリティ戦略本部」を設置し、その事務を内閣サイバーセキュリティセンター（NISC）が担う。'],
+
+      ['b51', 2, '日本の「プロバイダ責任制限法（改正後：情報流通プラットフォーム対処法）」が定める主な内容として、最も適切なものはどれか。', [
+        ['SNSや掲示板等での権利侵害情報に対するプロバイダの損害賠償責任の制限と、被害者による発信者情報開示請求の権利', '違法・有害情報の削除対応時の免責要件や、被害者が投稿者を特定するための開示手続きを規定。'],
+        ['パスワードの無断利用による不正アクセス行為に対する刑事罰', 'これは「不正アクセス禁止法」の内容。'],
+        ['個人データの漏えい時における個人情報保護委員会への報告義務', 'これは「個人情報保護法」の内容。'],
+        ['営業秘密の不正持ち出しに対する差止請求・損害賠償', 'これは「不正競争防止法」の内容。']
+      ], 0, 'プロバイダ責任制限法（情報流通PF対処法）', 'ネット上の権利侵害情報におけるプロバイダの免責要件と、発信者情報開示請求の手続きを定めた法律。'],
+
+      ['b52', 2, '「不正競争防止法」において、企業の技術情報や顧客名簿などが「営業秘密」として法的保護を受けるために満たすべき3要件の組合せはどれか。', [
+        ['秘密管理性・有用性・非公知性', '①アクセス制限等で秘密として管理（秘密管理性）②事業活動に有用（有用性）③公然と知られていない（非公知性）の3つすべてが必要。'],
+        ['機密性・完全性・可用性', 'これは情報セキュリティの3要素（CIA）であり、営業秘密の法的要件ではない。'],
+        ['真正性・責任追跡性・否認防止', '情報セキュリティの拡張要素であり、営業秘密の3要件ではない。'],
+        ['公開性・経済性・独自性', '誤り。公開されている情報は非公知性を満たさない。']
+      ], 0, '営業秘密の3要件（不正競争防止法）', '①秘密管理性 ②有用性 ③非公知性 の3つすべてを満たす必要がある。'],
+
+      ['b53', 2, 'システムへの攻撃者と同じ視点・手法を用い、実際に設定されたゴール（機密データ到達や権限昇格等）まで侵入可能かを検証するテスト手法はどれか。', [
+        ['ペネトレーションテスト（侵入テスト）', '網羅的に弱点を洗い出す「脆弱性診断」とは異なり、複数脆弱性を連鎖させて実際に侵入・目的達成できるかを検証する。'],
+        ['単体テスト（ユニットテスト）', '関数・モジュール単位で仕様通り動作するか確認する開発テスト。'],
+        ['負荷テスト（ストレステスト）', '大量同時アクセス時に性能・安定性が維持されるか確認するテスト。'],
+        ['受入テスト（UAT）', '発注者が業務要件を満たしているか最終確認するテスト。']
+      ], 0, '脆弱性診断 vs ペネトレーションテスト', '脆弱性診断＝網羅的な弱点の洗い出し。ペネトレーションテスト＝攻撃者視点で実際に侵入・ゴール到達できるかを検証。'],
+
+      ['b54', 2, 'クレジットカード情報を取り扱う加盟店や決済代行事業者が準拠を求められる、国際カードブランド5社が策定したセキュリティ基準はどれか。', [
+        ['PCI DSS（Payment Card Industry Data Security Standard）', 'カード会員データの保護を目的とし、ネットワーク保護、暗号化、脆弱性管理、アクセス制御など12要件を定める国際基準。'],
+        ['SOC 2', 'クラウドサービス等の受託会社におけるセキュリティ・可用性等の内部統制を評価する保証報告書基準。'],
+        ['ISO/IEC 27017', 'クラウドサービスの提供者・利用者向けにISMSのクラウド固有の管理策を示した国際規格。'],
+        ['FISC安全対策基準', '日本の金融機関等におけるコンピュータシステムの安全対策ガイドライン。']
+      ], 0, 'PCI DSS / ISO 27017 / FISC', 'PCI DSS＝クレカ情報保護基準。ISO 27017＝クラウド管理策。FISC＝日本の金融機関向け安全対策基準。'],
+
+      ['b55', 2, 'BCP（事業継続計画）およびDR（ディザスタリカバリ）において、待機サイトに本番と同じシステム構成とデータをリアルタイム同期しておき、数分以内で切り替え可能な構成はどれか。', [
+        ['ホットサイト', '機器・回線・最新データが常に稼働・同期されておりRTO/RPOを極めて短くできるが、維持コストは最も高い。'],
+        ['ウォームサイト', 'ハードウェアや回線は準備済みだが、データは定期バックアップからの復元が必要な中間型。'],
+        ['コールドサイト', '建物・電源・空調のみを確保し、災害後に機器搬入・構築を行う構成。コスト最小だが復旧に日数がかかる。'],
+        ['オフサイトバックアップ', 'バックアップ媒体のみを遠隔地へ保管する方式。']
+      ], 0, 'DRサイト（ホット・ウォーム・コールド）', 'ホット＝常時稼働・即時切替（高コスト）。ウォーム＝機器あり・データ復元要。コールド＝場所のみ確保。'],
+
+      ['b56', 2, 'リスクアセスメントのプロセス（JIS Q 31000 / ISMS）を構成する3つの段階の正しい順序はどれか。', [
+        ['リスク特定 → リスク分析 → リスク評価', 'まず脅威・脆弱性を洗い出し（特定）、発生可能性と影響度からレベルを算出し（分析）、受容基準と比較して優先度を決める（評価）。'],
+        ['リスク評価 → リスク特定 → リスク分析', '順序が誤っている。特定と分析なしに評価はできない。'],
+        ['リスク対応 → リスク分析 → リスク特定', 'リスク対応はアセスメントの結果を受けて行う後続プロセス。'],
+        ['リスク移転 → リスク低減 → リスク回避', 'これらはリスク対応の選択肢でありアセスメントの段階ではない。']
+      ], 0, 'リスクアセスメントの3段階', '①リスク特定 → ②リスク分析 → ③リスク評価。その後にリスク対応へ進む。'],
+
+      ['b57', 2, 'サプライチェーンにおける委託先・取引先のセキュリティリスクを管理する対策として、最も適切なものはどれか。', [
+        ['委託先選定時のチェックシート評価、契約書での再委託制限・監査権の明記、および定期的な運用状況のモニタリングを行う', '委託先に丸投げせず、選定時審査・契約上の責任明確化・継続的監視の3段階で統制することが重要。'],
+        ['契約書に「セキュリティ対策は委託先の任意に任せる」と明記する', '誤り。委託元にも監督責任（個人情報保護法の委託先監督義務等）がある。'],
+        ['委託先の作業員全員に自社システムの特権管理者アカウントを共有させる', '誤り。最小権限の原則およびアカウント共有禁止に反する。'],
+        ['再委託先については一切把握せず一次委託先のみとやり取りする', '誤り。再委託先の事前承認や管理体制の把握が不可欠。']
+      ], 0, 'サプライチェーン・委託先管理', '選定時評価・契約でのセキュリティ要件/再委託制限/監査権の明記・継続的モニタリングの3段階で監督する。'],
+
+      ['b58', 2, 'マルウェアの作成・提供・供用・取得・保管を処罰対象とする日本の刑法上の罪（いわゆるウイルス作成罪）の正式名称はどれか。', [
+        ['不正指令電磁的記録に関する罪', '正当な理由なく人の意図に反する動作をさせるプログラム（ウイルス等）を作成・提供・供用・取得・保管する行為を処罰。'],
+        ['電子計算機損壊等業務妨害罪', 'DDoS攻撃やデータ破壊等でコンピュータの動作を阻害し業務を妨害する罪。'],
+        ['電子計算機使用詐欺罪', 'コンピュータに虚偽の情報を与えて不正な電磁的記録を作り財産上の利益を得る罪。'],
+        ['私電磁的記録不正作出罪', '事務処理を誤らせる目的で権利・義務等に関する電子データを不正に作成・改ざんする罪。']
+      ], 0, '不正指令電磁的記録に関する罪', 'いわゆるウイルス作成罪。正当な理由なくマルウェアを作成・提供・供用・取得・保管する行為を刑法で処罰。'],
+
+      ['b59', 2, '内部不正（従業員による機密情報の不正持ち出し等）を防止するための組織的・技術的対策の原則として、最も適切なものはどれか。', [
+        ['職務分掌、最小権限の付与、操作ログの取得と定期的な監査（抑止と早期発見）を組み合わせる', '不正のトライアングル（動機・機会・正当化）のうち「機会」を減らすことが最も効果的。'],
+        ['すべての従業員に全社ファイルサーバのフルアクセス権を与える', '誤り。不要なアクセス権は内部不正の「機会」を拡大させる。'],
+        ['退職者のアカウントは引き継ぎのため退職後1年間は有効のまま残す', '誤り。退職・異動時のアカウント即時停止は必須の内部統制。'],
+        ['性善説に基づき管理者アカウントの操作ログは一切記録しない', '誤り。特権IDの操作ログ記録と第三者レビューが不可欠。']
+      ], 0, '内部不正対策（不正のトライアングル）', '動機・機会・正当化のうち「機会」を潰すのが要。職務分掌、最小権限、退職時アカウント即時削除、ログ監視を徹底。'],
+
+      ['b60', 2, 'システム監査において、監査人が「コントロール（内部統制）が設計通りに実際に運用されているか」を確認するために、サンプルを抽出して承認記録やログを突き合わせる手続きを何と呼ぶか。', [
+        ['運用状況の評価（準拠性テスト / 運用テスト）', '規定された承認フローやアクセス権見直しが、期間を通じて実際に機能しているかを証拠（証跡）で確認する手続き。'],
+        ['ペネトレーションテスト', '攻撃者視点でシステムへ擬似侵入を試みる技術テスト。'],
+        ['回帰テスト', 'ソフトウェア修正後に既存機能が壊れていないか確認する開発テスト。'],
+        ['ソーシャルエンジニアリング', '人間の心理的な隙を突いて機密情報を聞き出す攻撃手法。']
+      ], 0, 'システム監査（整備状況 vs 運用状況）', '整備状況評価＝ルールや仕組みが適切に設計されているか。運用状況評価＝実際にルール通り運用されているかを証跡で確認。'],
+
+      // ==================== 4. Web・クラウド・AIセキュリティ (20問) ====================
+      ['b61', 3, 'Webアプリケーションの脆弱性のうち、利用者のブラウザから正規サイトへ意図しないリクエスト（送金・パスワード変更等）を強制送信させる「CSRF」に対する根本対策はどれか。', [
+        ['推測困難なCSRFトークンをフォームに埋め込みサーバ側で検証する（およびSameSite Cookie属性の適切な設定）', '外部サイトからは読み取れないワンタイムトークンを検証することで、正規画面からのリクエストであることを保証する。'],
+        ['HTML出力時の特殊文字エスケープ', 'これはXSS対策でありCSRFは防げない。'],
+        ['プレースホルダによるSQL組み立て', 'これはSQLインジェクション対策である。'],
+        ['CookieへのHttpOnly属性付与', 'JavaScriptからのCookie読み取りを防ぐXSS被害軽減策であり、ブラウザが自動送信するCSRFは防げない。']
+      ], 0, 'CSRFの根本対策', '推測困難なCSRFトークンのサーバ側検証と、CookieのSameSite属性（Lax/Strict）の併用。'],
+
+      ['b62', 3, 'Cookieに設定する属性のうち、JavaScript（document.cookie）からの読み取りを禁止し、XSS発生時のセッションID窃取被害を軽減する属性はどれか。', [
+        ['HttpOnly属性', 'ブラウザとサーバ間のHTTP通信でのみCookieを送信し、スクリプトからのアクセスを遮断する。'],
+        ['Secure属性', 'HTTPS（暗号化通信）のときのみCookieを送信するよう制限する属性。'],
+        ['SameSite属性', 'クロスサイトリクエスト時のCookie自動送信を制限しCSRFを防ぐ属性。'],
+        ['Max-Age属性', 'Cookieの有効期限（秒数）を指定する属性。']
+      ], 0, 'Cookieのセキュリティ属性', 'HttpOnly＝JSから読取禁止（XSS対策）。Secure＝HTTPSのみ送信。SameSite＝クロスサイト送信制限（CSRF対策）。'],
+
+      ['b63', 3, 'Webサーバ側が外部からのURL入力をもとにHTTPリクエストを発行する機能を悪用し、攻撃者がクラウドのメタデータサービス（169.254.169.254）や社内内部サーバへ不正アクセスさせる脆弱性はどれか。', [
+        ['SSRF（Server-Side Request Forgery）', 'サーバ自身に内部ネットワークやクラウドメタデータへリクエストさせ、IAM一時認証情報等を窃取する攻撃。IMDSv2や宛先ホワイトリストが有効。'],
+        ['ディレクトリトラバーサル', '../ などを入力して公開ディレクトリ外のファイル（/etc/passwd等）を読み取る脆弱性。'],
+        ['OSコマンドインジェクション', '外部入力をシェルコマンドに連結して任意のOSコマンドを実行させる脆弱性。'],
+        ['XXE（XML外部実体参照）', 'XMLパーサの外部実体参照機能を悪用してサーバ内ファイルを読み取る脆弱性。']
+      ], 0, 'SSRF（Server-Side Request Forgery）', 'サーバ経由で内部NWやクラウドメタデータ（169.254.169.254）へアクセスさせる攻撃。IMDSv2や送信先制限が有効。'],
+
+      ['b64', 3, 'HTTPレスポンスヘッダ「CSP（Content-Security-Policy）」を設定することによって得られる主なセキュリティ効果はどれか。', [
+        ['スクリプトや画像等の読み込み元を信頼済みドメインに制限し、インラインスクリプト実行を禁止することでXSSの被害を大幅に軽減できる', '万が一XSS脆弱性があっても、攻撃者のスクリプト実行や外部へのデータ送信をブラウザ側でブロックできる。'],
+        ['データベースのSQLインジェクションを完全に無効化できる', '誤り。CSPはブラウザ側の制御でありDB層には効かない。'],
+        ['パスワードのブルートフォース攻撃を自動遮断できる', '誤り。アカウントロックやレート制限で対策する領域。'],
+        ['TLSの暗号スイートを強制的にAES-256へ変更できる', '誤り。TLSハンドシェイクの設定とは無関係。']
+      ], 0, 'CSP（Content-Security-Policy）', 'ブラウザに許可するスクリプト実行元やリソース読込元を明示し、XSSやデータ流出を抑止するHTTPヘッダ。'],
+
+      ['b65', 3, 'クラウドサービス（IaaS / PaaS / SaaS）の利用において、クラウド事業者と利用者のどちらがどこまでセキュリティ対策を担うかを明確にする考え方を何と呼ぶか。', [
+        ['責任共有モデル（Shared Responsibility Model）', '物理設備や基盤は事業者、データ・IAM・OS設定（IaaSの場合）等は利用者というように、サービス形態ごとに責任範囲が分かれる。'],
+        ['マルチテナントモデル', '単一の物理インフラを複数顧客で共有するクラウドのアーキテクチャ。'],
+        ['フェデレーション', '複数の異なるシステム間でID・認証情報を連携してSSOを実現する仕組み。'],
+        ['カオスエンジニアリング', '本番に近い環境で意図的に障害を発生させシステムの耐障害性を検証する手法。']
+      ], 0, 'クラウドの責任共有モデル', 'IaaSはOS以上が利用者責任、SaaSでもデータ保護やID/権限管理は利用者責任となる。'],
+
+      ['b66', 3, 'AWS S3バケットの意図しない公開設定や、セキュリティグループの過剰なポート開放（0.0.0.0/0）など、クラウド環境の設定ミスを自動検知・修復支援するツール群を何と呼ぶか。', [
+        ['CSPM（Cloud Security Posture Management）', 'マルチクラウド環境の設定不備やコンプライアンス違反を継続的に監視・可視化する仕組み。'],
+        ['CASB（Cloud Access Security Broker）', '従業員が利用するSaaS（シャドーIT含む）を可視化し、アクセス制御やデータ保護を行う仕組み。'],
+        ['CWPP（Cloud Workload Protection Platform）', 'クラウド上のVM・コンテナ・サーバレス等のワークロード自体を保護する仕組み。'],
+        ['CDN（Content Delivery Network）', '世界各地のエッジサーバからコンテンツを高速配信するネットワーク。']
+      ], 0, 'CSPM / CASB / CWPP', 'CSPM＝クラウド設定ミス検知。CASB＝SaaS利用の可視化・統制。CWPP＝VM/コンテナ等のワークロード保護。'],
+
+      ['b67', 3, 'コンテナ（Docker/Kubernetes等）環境のセキュリティ対策として、最も適切なものはどれか。', [
+        ['最小限のベースイメージを使い、コンテナ内プロセスを非rootユーザで実行し、イメージの脆弱性スキャンをCI/CDへ組み込む', '特権コンテナ（privileged）の禁止、読み取り専用ルートFS、最小権限の原則がコンテナ防御の基本。'],
+        ['コンテナは仮想マシンと同じく完全にOSカーネルが分離されているため、root権限で動かしてもホストへ影響しない', '誤り。コンテナはホストOSのカーネルを共有するため、root実行や特権付与はコンテナエスケープ時にホスト乗っ取りへ直結する。'],
+        ['イメージの軽量化のため脆弱性スキャンは本番リリース後に年1回だけ行う', '誤り。ビルド時・デプロイ前に自動スキャンすべき。'],
+        ['APIキーやDBパスワードはDockerfileのENV命令に直接ハードコーディングする', '誤り。イメージ履歴から容易に抽出されるためSecrets管理機能を使う。']
+      ], 0, 'コンテナセキュリティの基本', 'ホストとカーネルを共有するため、非root実行・特権モード禁止・最小ベースイメージ・CI/CDでの脆弱性スキャンが必須。'],
+
+      ['b68', 3, '生成AI（LLM）を利用したアプリケーションに対し、悪意あるテキストを入力（または外部Webページに埋め込み）して、開発者が設定したシステムプロンプトを無視させ機密情報を出力させたり不正操作を行わせる攻撃はどれか。', [
+        ['プロンプトインジェクション（Prompt Injection）', '直接入力する「直接型」と、RAGやWeb検索で読み込んだ外部文書に指示を忍ばせる「間接型（Indirect）」がある。'],
+        ['バッファオーバーフロー', 'メモリ領域の境界を超えてデータを書き込み、プログラムの制御を奪うメモリ破壊脆弱性。'],
+        ['クリックジャッキング', '透明なiframeを重ねて利用者に意図しないクリックをさせる攻撃。'],
+        ['リプレイ攻撃', '盗聴した正当な認証パケット等をそのまま再送してなりすます攻撃。']
+      ], 0, 'プロンプトインジェクション', 'LLMへの入力や外部参照データに悪意ある指示を混ぜ、システムプロンプトを乗っ取る攻撃。直接型と間接型がある。'],
+
+      ['b69', 3, 'APIのセキュリティ脆弱性（OWASP API Security Top 10）の筆頭に挙げられ、リクエスト内のオブジェクトID（例：/api/orders/1002）を他人のIDに書き換えるだけで他人のデータを閲覧・操作できてしまう欠陥はどれか。', [
+        ['BOLA（Broken Object Level Authorization：オブジェクトレベルの認可不備 / IDOR）', 'ログイン認証は通っているが「そのユーザが該当データIDへアクセスする権限があるか」の認可チェックが抜けている脆弱性。'],
+        ['SQLインジェクション', 'SQL構文を不正に操作する脆弱性。'],
+        ['XSS', 'ブラウザ上で任意スクリプトを実行させる脆弱性。'],
+        ['バッファアンダーフロー', 'メモリバッファの下限を超えてアクセスする欠陥。']
+      ], 0, 'BOLA（オブジェクトレベルの認可不備）', 'URLやパラメータのIDを他人のものへ書き換えるだけでアクセスできてしまう認可チェック漏れ（旧称IDOR）。'],
+
+      ['b70', 3, 'ソフトウェア開発ライフサイクル（SDLC）の早い段階（設計・実装）からセキュリティテスト（SAST/DAST等）をCI/CDパイプラインへ自動化して組み込み、手戻りと脆弱性を減らす手法はどれか。', [
+        ['DevSecOps（シフトレフト）', 'リリース直前にまとめて診断するのではなく、開発の左側（上流・実装段階）から継続的にセキュリティを検証する考え方。'],
+        ['ウォーターフォールモデル', '要件定義→設計→実装→テストを後戻りせず順番に進める従来型開発手法。'],
+        ['ファジング', '大量のランダム・異常データを入力してクラッシュや未知のバグを見つける動的テスト手法。'],
+        ['リファクタリング', '外部動作を変えずにソースコードの内部構造を整理・改善すること。']
+      ], 0, 'DevSecOps / シフトレフト', '開発の早い段階からSAST（静的解析）やDAST（動的解析）をCI/CDへ組み込み、手戻りと脆弱性を減らす手法。'],
+
+      ['b71', 3, 'SQLインジェクション攻撃に対する最も根本的かつ確実な対策はどれか。', [
+        ['プレースホルダを用いたプリペアドステートメント（バインド機構）でSQLを組み立てる', 'SQL文の構造と入力パラメータ（値）を明確に分離してDBへ渡すことで、入力値がSQL命令として解釈されるのを根本的に防ぐ。'],
+        ['HTMLの特殊文字（<, >, & 等）をエスケープして画面に出力する', 'これはXSS対策でありSQLインジェクション対策ではない。'],
+        ['HTTPレスポンスに X-Frame-Options: DENY を付与する', 'これはクリックジャッキング対策である。'],
+        ['クライアント側のJavaScriptだけで入力文字数をチェックする', 'クライアント側検証はプロキシ等で容易にバイパスされるため根本対策にならない。']
+      ], 0, 'SQLインジェクションの根本対策', 'プリペアドステートメント（プレースホルダによるバインド機構）を使用し、SQL構文と入力データを完全に分離する。'],
+
+      ['b72', 3, '悪意あるWebページ上に正規Webサイトを透明な iframe で重ねて表示し、利用者に意図しないボタンをクリックさせる攻撃と、その代表的な対策ヘッダの組合せはどれか。', [
+        ['クリックジャッキング ／ Content-Security-Policy: frame-ancestors \'none\'（または X-Frame-Options: DENY）', '他サイトのiframe内へのページ埋め込みをブラウザ側で禁止させることでクリックジャッキングを防ぐ。'],
+        ['オープンリダイレクト ／ Strict-Transport-Security', 'オープンリダイレクトはリダイレクト先URL検証不足。HSTSはHTTPS強制ヘッダ。'],
+        ['セッション固定攻撃 ／ HttpOnly属性', 'セッション固定攻撃の対策はログイン成功時にセッションIDを再生成すること。'],
+        ['HTTPヘッダインジェクション ／ SameSite属性', 'HTTPヘッダインジェクションは改行コード（CR/LF）を含む入力がヘッダへ出力される脆弱性。']
+      ], 0, 'クリックジャッキング対策', '透明iframeで誤クリックさせる攻撃。対策はCSPの frame-ancestors（または X-Frame-Options: DENY）。'],
+
+      ['b73', 3, '「セッション固定攻撃（Session Fixation）」を防ぐための、Webアプリケーション側の最も適切な実装はどれか。', [
+        ['利用者のログイン認証が成功したタイミングで、セッションIDを新しく再生成し、古いセッションIDを無効化する', '攻撃者が送り込んだセッションIDがログイン後も使われ続けるのを防ぐため、認証前後でセッションIDを切り替える。'],
+        ['セッションIDをURLのクエリパラメータ（?sid=...）に含めて持ち回る', '誤り。Refererや履歴からセッションIDが漏えいしやすく極めて危険。'],
+        ['セッションIDに連番（1001, 1002...）を使用する', '誤り。推測可能なIDはセッションハイジャックを招く。'],
+        ['ログイン画面のみHTTPSにし、ログイン後の画面はHTTPにする', '誤り。ログイン後の通信でCookieが平文盗聴される。全画面HTTPS化が必須。']
+      ], 0, 'セッション固定攻撃対策', '攻撃者が指定したセッションIDをログイン後も使わせないよう、ログイン成功時に必ずセッションIDを再生成する。'],
+
+      ['b74', 3, 'CORS（Cross-Origin Resource Sharing）の設定において、個人情報など認証が必要なAPIレスポンスに対して設定してはならない危険な組合せはどれか。', [
+        ['Access-Control-Allow-Origin にリクエスト元の Origin を無条件にそのまま反映し、かつ Access-Control-Allow-Credentials: true を設定する', '任意の悪意ある外部サイトからCookie付きのクロスオリジンリクエストでAPIの機密データを読み取られてしまう重大な設定ミス。'],
+        ['許可する特定の信頼済みドメインのみをホワイトリストで厳格にチェックして Access-Control-Allow-Origin を返す', 'これは安全なCORS設定である。'],
+        ['認証不要の公開情報APIで Access-Control-Allow-Origin: * を設定する', '認証不要の公開データであればワイルドカード許可は一般的に問題ない。'],
+        ['プリフライトリクエスト（OPTIONS）に対して許可するメソッドとヘッダを明示的に制限する', '適切なCORS制御である。']
+      ], 0, 'CORSの危険な設定ミス', 'Originを検証せず反射し Credentials: true にすると、外部サイトからCookie付きで機密データを窃取される。'],
+
+      ['b75', 3, 'JWT（JSON Web Token）を用いた認証実装において、過去に悪用された代表的な脆弱性「alg: none 攻撃」を防ぐための対策として最も適切なものはどれか。', [
+        ['サーバ側で受け入れる署名アルゴリズム（例：RS256等）を明示的に固定・制限し、JWTヘッダの alg 値を無条件に信頼しない', 'ヘッダの alg を "none"（署名なし）や HS256 へ書き換える攻撃を防ぐため、検証側でアルゴリズムを厳格に指定する。'],
+        ['JWTのペイロードにパスワードを平文で格納する', '誤り。JWTのペイロードはBase64URLエンコードされているだけで暗号化されていない。'],
+        ['JWTの有効期限（exp）を設定せず無期限にする', '誤り。漏えい時の被害限定のため短い有効期限を設定すべき。'],
+        ['JWTの署名をクライアント側のJavaScriptだけで検証する', '誤り。署名検証は必ずサーバ側で行う必要がある。']
+      ], 0, 'JWTのセキュリティ注意点', '①検証側で署名アルゴリズムを固定（alg:none防止）②ペイロードは平文（Base64URL）なので機密情報を入れない。'],
+
+      ['b76', 3, 'クラウド（AWS/Azure/GCP）のIAM運用における「最小権限の原則」に沿ったベストプラクティスはどれか。', [
+        ['業務に必要な最小限の権限のみをロールに付与し、一時的な認証情報（STS等）を利用する。ルートアカウントの日常利用は禁止しMFAを必須化する', '長期アクセスキーのハードコーディングを避け、ロールベースの一時認証情報とMFA・権限の定期棚卸しを行うのが原則。'],
+        ['開発効率を上げるため全開発者に AdministratorAccess（全権限）を付与する', '誤り。1アカウント侵害でクラウド環境全体が乗っ取りされるリスクがある。'],
+        ['アクセスキーをソースコードに直書きしGitHubの公開リポジトリへプッシュする', '誤り。数分以内にボットに自動悪用される典型的なインシデント原因。'],
+        ['ルートアカウントのパスワードをチーム全員で共有して日常作業を行う', '誤り。ルートアカウントは原則ロックして使用せず個別IAM/SSOを利用する。']
+      ], 0, 'クラウドIAMのベストプラクティス', '①ルート日常利用禁止＋MFA ②最小権限の原則 ③長期アクセスキーを避け一時認証情報（ロール）を利用。'],
+
+      ['b77', 3, '機械学習・画像認識AIモデルに対し、人間にはほとんど知覚できない微小なノイズを画像等に付加することで、AIに意図的な誤分類を引き起こさせる攻撃はどれか。', [
+        ['敵対的サンプル（Adversarial Examples）攻撃 / 回避攻撃（Evasion Attack）', '推論（運用）段階の入力データに微細な摂動を加え、モデルの判断を誤らせる攻撃。'],
+        ['データポイズニング攻撃', '推論時ではなく「学習（トレーニング）段階」のデータに毒データを混ぜてモデル自体を汚染する攻撃。'],
+        ['メンバーシップ推論攻撃', '特定個人のデータが学習データに含まれていたかどうかを推測するプライバシー攻撃。'],
+        ['モデル反転攻撃', 'モデルの出力から学習に使われた個人情報（顔画像等）を復元しようとする攻撃。']
+      ], 0, 'AIへの攻撃（敵対的サンプル vs ポイズニング）', '敵対的サンプル＝推論時の入力に微小ノイズを混ぜ誤分類させる。ポイズニング＝学習データに毒を混ぜモデルを汚染。'],
+
+      ['b78', 3, 'Webアプリケーションの脆弱性のうち、攻撃者が入力したスクリプトがデータベース等に保存され、そのページを閲覧した他の利用者のブラウザ上で実行されるタイプのXSSを何と呼ぶか。', [
+        ['格納型（蓄積型 / Stored）XSS', '掲示板の投稿やプロフィール欄などに悪意あるスクリプトがDB保存され、閲覧する全ユーザに被害が及ぶため影響範囲が最も広い。'],
+        ['反射型（Reflected）XSS', '罠リンクのURLパラメータ等に含まれたスクリプトがレスポンスに反射されて実行されるタイプ。'],
+        ['DOM Based XSS', 'クライアント側のJavaScriptがURL等を安全でない方法でDOMへ書き込むことで発生するタイプ。'],
+        ['ブラインドSQLインジェクション', 'エラーが表示されない環境で真偽の応答差や遅延時間からDB内容を推測するSQLi手法。']
+      ], 0, 'XSSの3分類', '格納型＝DB保存され閲覧者全員に発火。反射型＝罠URLパラメータが反射。DOM Based＝クライアントJSのDOM操作で発火。'],
+
+      ['b79', 3, '外部からアップロードされたファイルをWebサーバ上で保存・公開する機能において、攻撃者が悪意ある実行可能ファイル（.php 等）をアップロードして任意コード実行（RCE）を行うのを防ぐ対策として最も適切なものはどれか。', [
+        ['アップロード先ディレクトリでのスクリプト実行権限を無効化し、ファイル名をランダム値へリネームした上で、別ドメインまたはオブジェクトストレージ（S3等）から配信する', '拡張子チェックだけでなく、実行不能領域への保存・ファイル名固定化・内容検証等を組み合わせる。'],
+        ['HTMLの input タグに accept="image/*" を指定するだけで対策を完了する', '誤り。クライアント側属性は容易にバイパスされる。'],
+        ['ファイル名の末尾が ".jpg" であれば中身を検証せずWebルート直下へそのまま保存する', '誤り。二重拡張子（shell.php.jpg）等の悪用リスクが残る。'],
+        ['アップロードされたファイルのパーミッションを 777 に設定する', '誤り。実行権限を与えるとRCEリスクを自ら高めてしまう。']
+      ], 0, 'ファイルアップロード対策', '①スクリプト実行無効化 ②ランダムファイル名へ変更 ③別ドメイン/オブジェクトストレージ配信 ④サーバ側内容検証。'],
+
+      ['b80', 3, 'RAG（検索拡張生成）を用いた社内向け生成AIシステムにおいて、機密情報漏えいを防ぐためのアクセス制御設計として最も適切なものはどれか。', [
+        ['ベクトルDB等からの文書検索時に、質問しているユーザのアクセス権限でフィルタリングし、閲覧権限のある文書のみをLLMのコンテキストへ渡す', '権限のない機密文書をLLMへ渡すと回答に機密が漏れるため、検索（Retrieval）段階での厳格なACL適用が不可欠。'],
+        ['システムプロンプトに「権限のない人には秘密を答えないで」と書くだけで制御する', '誤り。プロンプトインジェクションで容易に突破されるため不十分。'],
+        ['社内の全機密文書をそのままパブリックなLLMの追加学習データとして送信する', '誤り。全ユーザが機密情報を引き出せる状態になり重大な情報漏えいにつながる。'],
+        ['生成AIの回答出力をすべて暗号化してユーザにも読めないようにする', '業務システムとして成立しない。']
+      ], 0, 'RAGシステムのアクセス制御', 'プロンプト任せにせず、ベクトルDB等の検索段階で「質問ユーザが閲覧権限を持つ文書のみ」を抽出してLLMへ渡す。'],
+
+      // ==================== 5. 科目A-1：IT共通知識 (20問) ====================
+      ['b81', 4, '関係データベースのトランザクションが満たすべき「ACID特性」のうち、トランザクション内の処理が「すべて実行されるか、まったく実行されないか」のどちらかであることを保証する性質はどれか。', [
+        ['原子性（Atomicity）', '処理途中で障害が起きた場合、ロールバックによって処理前の状態へ完全に戻す性質。'],
+        ['一貫性（Consistency）', 'トランザクション前後でデータベースの整合性制約（残高合計等）が矛盾なく保たれる性質。'],
+        ['独立性 / 隔離性（Isolation）', '同時実行される複数トランザクションが互いに干渉しない性質。'],
+        ['耐久性 / 永続性（Durability）', 'コミット完了後の更新結果は障害が発生しても失われない性質。']
+      ], 0, 'データベースのACID特性', '原子性（全実行か全取消）、一貫性（整合性維持）、独立性（同時実行の非干渉）、耐久性（コミット後の永続化）。'],
+
+      ['b82', 4, '稼働率が0.9のサーバを2台「並列」に接続したシステム（どちらか1台でも稼働していればシステム全体が稼働する）の総合稼働率はいくらか。', [
+        ['0.99', '並列システムの稼働率 = 1 - (1 - 0.9) × (1 - 0.9) = 1 - 0.01 = 0.99。'],
+        ['0.81', 'これは「直列」に接続した場合の稼働率（0.9 × 0.9 = 0.81）。'],
+        ['0.90', '単体稼働率と変わらない。'],
+        ['0.95', '計算誤り。']
+      ], 0, '並列・直列システムの稼働率', '直列＝A × B。並列＝1 - (1 - A)(1 - B)。並列化すると稼働率が向上する。'],
+
+      ['b83', 4, '関係データベースの正規化において、主キー以外の属性（非キー属性）から別の非キー属性への関数従属（推移的関数従属）を取り除いた状態はどれか。', [
+        ['第3正規形（3NF）', '第1（繰返し排除）→ 第2（部分関数従属排除）→ 第3（推移的関数従属排除）の順に正規化する。'],
+        ['第1正規形（1NF）', '1つのセルに複数の値が入る繰り返し項目を排除した状態。'],
+        ['第2正規形（2NF）', '複合主キーの一部のみに依存する「部分関数従属」を排除した状態。'],
+        ['非正規形', '繰り返し項目が残っている未整理の状態。']
+      ], 0, 'データベースの正規化（1NF〜3NF）', '1NF＝繰返し排除、2NF＝部分関数従属排除、3NF＝推移的関数従属排除。'],
+
+      ['b84', 4, 'TCP/IPのIPv4アドレスにおいて、サブネットマスクが「255.255.255.224」（/27）のとき、1つのサブネット内でホストに割り当て可能な最大IPアドレス数はいくつか。', [
+        ['30個', 'ホスト部は 32 - 27 = 5ビット（2^5 = 32個）。ネットワークアドレスとブロードキャストアドレスの2個を除き 32 - 2 = 30個。'],
+        ['32個', 'ネットワークアドレスとブロードキャストアドレスの2個を差し引き忘れている。'],
+        ['62個', 'これは /26（255.255.255.192）の場合のホスト数（2^6 - 2 = 62）。'],
+        ['14個', 'これは /28（255.255.255.240）の場合のホスト数（2^4 - 2 = 14）。']
+      ], 0, 'サブネットのホスト数計算', 'ホスト部ビット数をnとすると、割り当て可能数は (2^n) - 2。/27ならホスト部5ビットなので 32 - 2 = 30個。'],
+
+      ['b85', 4, 'プロジェクトの進捗・コストを金額（出来高）で定量管理する「EVM（Earned Value Management）」において、CPI（コスト効率指数）が「1.0未満」である状態は何を意味するか。', [
+        ['予算超過（予定よりコストがかかりすぎている状態）', 'CPI = EV（出来高） ÷ AC（実コスト）。1.0未満は出来高に対して実コストが上回っている（予算オーバー）。'],
+        ['予算内で順調に推移している', 'CPIが1.0以上であればコスト効率は良好。'],
+        ['スケジュールが予定より進んでいる', 'スケジュール進捗はSPI（= EV ÷ PV）で評価する。'],
+        ['品質欠陥がゼロである', 'EVMはコストとスケジュールの指標であり品質指標ではない。']
+      ], 0, 'EVM（CPI と SPI）', 'CPI = EV/AC（コスト効率）、SPI = EV/PV（スケジュール効率）。どちらも1.0以上なら良好、1.0未満なら超過・遅延。'],
+
+      ['b86', 4, '2進数の「101101」を16進数に変換したものはどれか。', [
+        ['2D', '下位から4ビットずつ区切ると「0010」「1101」。0010=2、1101=13（D）なので 2D。'],
+        ['45', 'これは10進数に変換した値（32+8+4+1=45）。'],
+        ['55', 'これは8進数に変換した値（101=5, 101=5）。'],
+        ['3C', '計算誤り。']
+      ], 0, '2進数→16進数の変換', '下位から4ビットずつ区切って0〜Fに変換する。10=A, 11=B, 12=C, 13=D, 14=E, 15=F。'],
+
+      ['b87', 4, 'システム障害発生時に、故障した箇所を切り離して残りの正常な構成だけで機能を縮小しながらも運転を継続する設計思想はどれか。', [
+        ['フェールソフト（Fail Soft）', '完全停止を避け、縮退運転でサービス継続を優先する設計。'],
+        ['フェールセーフ（Fail Safe）', '故障時に必ず安全側（例：踏切の遮断機が下りる）へ動作させる設計。'],
+        ['フールプルーフ（Fool Proof）', '利用者が誤操作をしても危険や障害につながらない設計（例：電子レンジの扉を開けると止まる）。'],
+        ['フォールトトレラント', '部品を冗長化し、一部が故障しても性能・機能を落とさず正常動作を続ける設計。']
+      ], 0, 'フェールソフト / セーフ / フールプルーフ', 'フェールソフト＝縮退運転で継続。フェールセーフ＝安全側へ停止。フールプルーフ＝誤操作防止。'],
+
+      ['b88', 4, 'データ構造のうち、後から格納したデータを最初に取り出す「LIFO（Last-In First-Out）」の性質を持ち、関数の再帰呼び出しや戻るボタンの履歴管理に使われるものはどれか。', [
+        ['スタック（Stack）', 'プッシュ（積む）とポップ（取り出す）で後入れ先出しを実現する。'],
+        ['キュー（Queue）', '最初に入れたデータを最初に取り出す「FIFO（先入れ先出し）」のデータ構造。'],
+        ['二分探索木', '左の子＜親＜右の子の大小関係でデータを保持する木構造。'],
+        ['ハッシュテーブル', 'キーをハッシュ関数で配列の添字に変換しO(1)で高速探索する構造。']
+      ], 0, 'スタック（LIFO）とキュー（FIFO）', 'スタック＝後入れ先出し（関数呼出等）。キュー＝先入れ先出し（待ち行列・プリントスプーラ等）。'],
+
+      ['b89', 4, 'ソフトウェア開発契約のうち、請負契約（仕事の完成義務あり）と異なり、受託者が「善良な管理者の注意義務（善管注意義務）」をもって業務を遂行する契約形態はどれか。', [
+        ['準委任契約', '成果物の完成義務はなく、業務の遂行自体に対して報酬が支払われる。要件定義や運用保守、ラボ型開発で多く使われる。'],
+        ['請負契約', '成果物の完成と引き渡し義務があり、契約不適合責任を負う。'],
+        ['労働者派遣契約', '指揮命令権が発注者（派遣先）にある契約形態。'],
+        ['秘密保持契約（NDA）', '業務上知り得た秘密情報を第三者へ開示しないことを約する契約。']
+      ], 0, '請負契約 vs 準委任契約', '請負＝完成義務あり・指揮命令は受託者。準委任＝善管注意義務のみ（完成義務なし）・指揮命令は受託者。'],
+
+      ['b90', 4, 'ソフトウェアテストの技法のうち、プログラムの内部構造（ソースコードの分岐や経路）に着目してテストケースを設計する手法はどれか。', [
+        ['ホワイトボックステスト', '命令網羅、分岐網羅（判定条件網羅）、条件網羅などの基準を用いて内部ロジックを検証する。'],
+        ['ブラックボックステスト', '内部構造を見ず外部仕様に着目し、同値分割や境界値分析でテストケースを設計する手法。'],
+        ['モンキーテスト', '仕様に基づかずランダムな操作を行って予期せぬクラッシュを探すテスト。'],
+        ['A/Bテスト', '2パターンのUI等を実際のユーザへ提示し、コンバージョン率等を比較するマーケティング手法。']
+      ], 0, 'ホワイトボックス vs ブラックボックス', 'ホワイト＝内部構造（分岐網羅等）に着目。ブラック＝外部仕様（同値分割・境界値分析）に着目。'],
+
+      ['b91', 4, 'OSI参照モデルの7層のうち、IPアドレスを用いたルーティング（経路選択）を担う層と、ポート番号を用いたプロセス間のデータ送達を担う層の組合せはどれか。', [
+        ['ネットワーク層（第3層） ／ トランスポート層（第4層）', '第3層（IP）がエンドツーエンド経路制御、第4層（TCP/UDP）がポート番号によるアプリ識別と信頼性制御を担う。'],
+        ['データリンク層（第2層） ／ ネットワーク層（第3層）', '第2層は同一ネットワーク内でのMACアドレスによるフレーム転送を担う。'],
+        ['トランスポート層（第4層） ／ セッション層（第5層）', 'IPルーティングは第3層である。'],
+        ['プレゼンテーション層（第6層） ／ アプリケーション層（第7層）', '第6層は文字コード・暗号形式、第7層はHTTP等のアプリプロトコルを担う。']
+      ], 0, 'OSI参照モデル（L2/L3/L4）', 'L2（データリンク）＝MAC/スイッチ。L3（ネットワーク）＝IP/ルータ。L4（トランスポート）＝TCP・UDP/ポート番号。'],
+
+      ['b92', 4, '整列済みのデータ列（要素数 n）から目的のデータを探索する「二分探索（バイナリサーチ）」の計算量（オーダー）はどれか。', [
+        ['O(log n)', '1回の比較ごとに探索範囲が半分になるため極めて高速。'],
+        ['O(n)', '先頭から順番に調べる「線形探索」の平均・最悪計算量。'],
+        ['O(n^2)', 'バブルソートや選択ソートなどの単純整列アルゴリズムの計算量。'],
+        ['O(1)', 'ハッシュ表（衝突なし）や配列の添字直接参照の計算量。']
+      ], 0, 'アルゴリズムの計算量（オーダー）', 'ハッシュ参照＝O(1)、二分探索＝O(log n)、線形探索＝O(n)、クイック/マージソート＝O(n log n)、バブルソート＝O(n^2)。'],
+
+      ['b93', 4, 'CPUのキャッシュメモリにおける書き込み方式のうち、キャッシュへデータを書き込むと同時に主記憶（メインメモリ）へも書き込む方式はどれか。', [
+        ['ライトスルー方式', 'キャッシュと主記憶の内容が常に一致するため制御が単純だが、主記憶書込が毎回発生するためライトバックより遅い。'],
+        ['ライトバック方式', '通常はキャッシュのみに書き込み、キャッシュから追い出されるタイミングで主記憶へ書き戻す高速な方式。'],
+        ['パイプライン制御', '1命令をフェッチ・デコード・実行等に分割し複数命令を並列処理する高速化技術。'],
+        ['スラッシング', 'メモリ不足によりページイン・ページアウトが頻発し処理効率が極端に低下する現象。']
+      ], 0, 'キャッシュ書込（ライトスルー vs ライトバック）', 'ライトスルー＝キャッシュと主記憶へ同時書込（一貫性高い）。ライトバック＝追出時に主記憶へ反映（高速）。'],
+
+      ['b94', 4, 'プロジェクトの日程計画（アローダイアグラム / PERT図）において、開始から終了までの経路のうち所要日数が「最も長い経路」であり、この経路上の作業が1日遅れるとプロジェクト全体が1日遅れる経路を何と呼ぶか。', [
+        ['クリティカルパス', '余裕時間（フロート）が0の経路。プロジェクトの最短完了日数を決定づける最重点管理対象。'],
+        ['マイルストーン', 'プロジェクトの節目となる重要な中間目標地点。'],
+        ['WBS', '成果物や作業を階層的に細分化した構成図。'],
+        ['ガントチャート', '作業項目と日程を棒グラフで可視化する進捗管理図表。']
+      ], 0, 'クリティカルパス', 'アローダイアグラム上で所要時間が「最長」の経路（余裕時間＝0）。ここが遅れるとプロジェクト全体が遅れる。'],
+
+      ['b95', 4, 'アジャイル開発（スクラム）において、スプリント終了時に「開発プロセス自体の振り返りと改善点の話し合い」を行うイベントはどれか。', [
+        ['スプリントレトロスペクティブ', 'チームの進め方・ツール・コミュニケーションを振り返り、次のスプリントに向けた改善アクションを決める場。'],
+        ['スプリントレビュー', '完成した成果物（インクリメント）をステークホルダーへデモしフィードバックを得る場。'],
+        ['デイリースクラム', '開発者が毎日15分程度集まり進捗確認と障害共有を行うミーティング。'],
+        ['スプリントプランニング', 'スプリント開始時に取り組む作業計画を決定する場。']
+      ], 0, 'スクラム（レビュー vs レトロスペクティブ）', 'レビュー＝成果物（製品）の検査。レトロスペクティブ＝開発プロセス（やり方）の振り返りと改善。'],
+
+      ['b96', 4, 'ある商品の販売単価が1,000円、1個あたりの変動費が600円、固定費が200万円であるとき、損益分岐点売上高はいくらか。', [
+        ['500万円', '限界利益率 = (1000 - 600) ÷ 1000 = 0.4。損益分岐点売上高 = 固定費 ÷ 限界利益率 = 200万円 ÷ 0.4 = 500万円。'],
+        ['333万円', '変動費率（0.6）で割ってしまった誤り。分母は「1 - 変動費率（限界利益率）」を使う。'],
+        ['200万円', '固定費そのものの金額であり変動費を考慮していない。'],
+        ['800万円', '計算誤り。']
+      ], 0, '損益分岐点売上高の公式', '損益分岐点売上高 = 固定費 ÷ (1 - 変動費率)。「1 - 変動費率」は限界利益率。'],
+
+      ['b97', 4, '経営戦略のフレームワークである「SWOT分析」において、自社の「内部環境」の要因と「外部環境」の要因の正しい組合せはどれか。', [
+        ['内部環境：強み(S)・弱み(W) ／ 外部環境：機会(O)・脅威(T)', '自社でコントロール可能な内部要因（S/W）と、市場変化や法改正などの外部要因（O/T）を整理する。'],
+        ['内部環境：強み(S)・機会(O) ／ 外部環境：弱み(W)・脅威(T)', 'プラス要因とマイナス要因の分類であり内部・外部ではない。'],
+        ['内部環境：機会(O)・脅威(T) ／ 外部環境：強み(S)・弱み(W)', '内部と外部が逆である。'],
+        ['内部環境：製品・価格 ／ 外部環境：流通・販促', 'これはマーケティングの4Pである。']
+      ], 0, 'SWOT分析（内部・外部）', '内部環境＝Strength(強み)・Weakness(弱み)。外部環境＝Opportunity(機会)・Threat(脅威)。'],
+
+      ['b98', 4, 'OSの仮想記憶管理（ページング方式）において、主記憶に空きページ枠がない状態で新しいページを読み込む際、「最も長い間参照されていないページ」を追い出す置き換えアルゴリズムはどれか。', [
+        ['LRU（Least Recently Used）', '参照の局所性に基づき、最も古くに参照されたページを追い出す方式。'],
+        ['FIFO（First-In First-Out）', '参照頻度に関わらず最も早く読み込まれたページから順番に追い出す方式。'],
+        ['LFU（Least Frequently Used）', '参照「回数」が最も少ないページを追い出す方式。'],
+        ['ラウンドロビン', 'CPUのタスクスケジューリングで一定時間ごとに順番にCPUを割り当てる方式。']
+      ], 0, 'ページ置換え（LRU / FIFO / LFU）', 'LRU＝最も長い間参照されていないページを置換え。FIFO＝最初に読み込んだもの。LFU＝参照回数が最少のもの。'],
+
+      ['b99', 4, '関係データベースのSQLにおいて、GROUP BY句でグループ化した集計結果に対して絞り込み条件（例：部署ごとの平均給与が50万円以上）を指定するために使用する句はどれか。', [
+        ['HAVING句', 'GROUP BYでグループ化した後の集計関数（COUNT, AVG, SUM等）の結果に対して条件を指定する。'],
+        ['WHERE句', 'グループ化を行う「前」の個別の行に対して絞り込み条件を指定する。集計関数は直接書けない。'],
+        ['ORDER BY句', '検索結果の並び順（ASC / DESC）を指定する句。'],
+        ['DISTINCT句', '検索結果から重複行を取り除くための指定。']
+      ], 0, 'SQL（WHERE vs HAVING）', 'WHERE＝グループ化前の行の絞り込み。HAVING＝GROUP BY後の集計結果の絞り込み。'],
+
+      ['b100', 4, '財務諸表のうち、決算日という「ある一時点」における企業の資産・負債・純資産の財政状態を表すものはどれか。', [
+        ['貸借対照表（B/S：Balance Sheet）', '左側に資産、右側に負債と純資産を記載し、一時点の財政状態を示す。'],
+        ['損益計算書（P/L）', '一定期間（1年間等）の収益・費用・利益（経営成績）を表す財務諸表。'],
+        ['キャッシュフロー計算書（C/F）', '一定期間の現金の増減を営業・投資・財務の3区分で表す財務諸表。'],
+        ['株主資本等変動計算書', '一定期間の純資産の変動内訳を表す財務諸表。']
+      ], 0, '財務三表（B/S・P/L・C/F）', 'B/S（貸借対照表）＝一時点の財政状態。P/L（損益計算書）＝一定期間の経営成績。C/F＝現金の流れ。']
+    ];
+
+    const BUILTIN_QUIZZES = RAW_QUIZ_DATA.map(r => ({
+      id: r[0],
+      category: CATEGORIES[r[1]],
+      question: r[2],
+      options: r[3].map(o => ({ text: o[0], desc: o[1] })),
+      answerIndex: r[4],
+      memoTerm: r[5],
+      memoDesc: r[6],
+      isCustom: false
+    }));
+
+    const DEFAULT_MEMOS = [
+      { id: 'm1', term: 'SPF / DKIM / DMARC', category: 'ネットワーク・インフラ', desc: 'SPF＝送信元IP検証、DKIM＝電子署名検証、DMARC＝失敗時のポリシー指定とレポート。' },
+      { id: 'm2', term: 'PFS（前方秘匿性）', category: '暗号・認証・PKI', desc: 'ECDHE等でセッションごとの一時鍵を使い、将来の秘密鍵漏えいから過去通信を守る性質。' },
+      { id: 'm3', term: '営業秘密の3要件', category: 'マネジメント・CSIRT・法規', desc: '不正競争防止法上の要件：①秘密管理性 ②有用性 ③非公知性 の3つすべてが必要。' }
+    ];
+
+    // =========================================================================
+    // 2. 状態管理 ＆ LocalStorage 永続化
+    // =========================================================================
+    const STORAGE_KEY = 'sc_study_companion_v3';
+
+    let state = {
+      logs: [],            // { id, date, subject, count, minutes, note }
+      memos: [],           // { id, term, category, desc }
+      quizHistory: {},     // { [quizId]: { attempts, correct, lastResult: 'correct'|'wrong' } }
+      customQuizzes: [],   // 自作問題配列
+      // UI状態（非永続）
+      currentTab: 'home',
+      quizMode: 'random15',
+      shuffleOptions: true,
+      sessionQuizzes: [],
+      sessionIndex: 0,
+      sessionCorrect: 0,
+      sessionWrongList: [],
+      sessionAnswered: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+          state.memos = Array.isArray(parsed.memos) ? parsed.memos : [...DEFAULT_MEMOS];
+          state.quizHistory = parsed.quizHistory && typeof parsed.quizHistory === 'object' ? parsed.quizHistory : {};
+          state.customQuizzes = Array.isArray(parsed.customQuizzes) ? parsed.customQuizzes : [];
+        } else {
+          state.memos = [...DEFAULT_MEMOS];
+        }
+      } catch (e) {
+        state.memos = [...DEFAULT_MEMOS];
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          logs: state.logs,
+          memos: state.memos,
+          quizHistory: state.quizHistory,
+          customQuizzes: state.customQuizzes
+        }));
+      } catch (e) {
+        showToast('保存に失敗しました（ストレージ容量上限等）');
+      }
+    }
+
+    function getAllQuizzes() {
+      return [...BUILTIN_QUIZZES, ...state.customQuizzes];
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('app-toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function openModal(html) {
+      document.getElementById('app-modal-content').innerHTML = html;
+      document.getElementById('app-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('app-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 3. タブ切り替え
+    // =========================================================================
+    function switchTab(tabName) {
+      state.currentTab = tabName;
+      ['home', 'quiz', 'memo', 'settings'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+
+      if (tabName === 'home') renderHome();
+      if (tabName === 'quiz') {
+        if (state.sessionQuizzes.length === 0) showQuizSetup();
+      }
+      if (tabName === 'memo') renderMemos();
+      if (tabName === 'settings') renderSettings();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // =========================================================================
+    // 4. ホーム画面レンダリング ＆ クイックログ
+    // =========================================================================
+    function calcStreakDays() {
+      const dates = new Set(state.logs.map(l => l.date));
+      if (dates.size === 0) return 0;
+      let streak = 0;
+      const d = new Date();
+      // 今日記録がなければ昨日からチェック
+      const todayStr = getTodayStr();
+      if (!dates.has(todayStr)) {
+        d.setDate(d.getDate() - 1);
+      }
+      while (true) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const key = `${y}-${m}-${day}`;
+        if (dates.has(key)) {
+          streak++;
+          d.setDate(d.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function renderHome() {
+      const allQ = getAllQuizzes();
+      document.getElementById('header-pool-badge').textContent = `全${allQ.length}問`;
+
+      // 累計学習問題数（ログ合計）
+      const totalLogged = state.logs.reduce((sum, l) => sum + (Number(l.count) || 0), 0);
+      document.getElementById('home-total-solved').textContent = totalLogged;
+      document.getElementById('home-streak-days').textContent = calcStreakDays();
+
+      // 内蔵100問のクリア率・正答率
+      let cleared = 0;
+      let totalAtt = 0;
+      let totalCor = 0;
+      BUILTIN_QUIZZES.forEach(q => {
+        const h = state.quizHistory[q.id];
+        if (h) {
+          totalAtt += h.attempts;
+          totalCor += h.correct;
+          if (h.lastResult === 'correct') cleared++;
+        }
+      });
+      const covPct = Math.round((cleared / BUILTIN_QUIZZES.length) * 100);
+      const accStr = totalAtt > 0 ? `${Math.round((totalCor / totalAtt) * 100)}%` : '--%';
+      document.getElementById('home-coverage-text').textContent = `${cleared} / ${BUILTIN_QUIZZES.length}問 クリア（正答率 ${accStr}）`;
+      document.getElementById('home-coverage-pct').textContent = `${covPct}%`;
+      document.getElementById('home-coverage-bar').style.width = `${covPct}%`;
+
+      // カテゴリ別正答率バー
+      const barsEl = document.getElementById('home-category-bars');
+      barsEl.innerHTML = CATEGORIES.map(cat => {
+        const qs = allQ.filter(q => q.category === cat);
+        let att = 0, cor = 0;
+        qs.forEach(q => {
+          const h = state.quizHistory[q.id];
+          if (h) { att += h.attempts; cor += h.correct; }
+        });
+        const pct = att > 0 ? Math.round((cor / att) * 100) : 0;
+        const label = att > 0 ? `${pct}% (${cor}/${att})` : '未回答';
+        return `
+          <div class="cat-bar-item">
+            <div class="cat-bar-header">
+              <span>${escapeHtml(cat)}</span>
+              <span style="color:var(--text-muted);">${label}</span>
+            </div>
+            <div class="progress-track" style="height:8px;">
+              <div class="progress-fill green" style="width:${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addQuickLog() {
+      const subject = document.getElementById('log-subject').value;
+      const count = parseInt(document.getElementById('log-count').value, 10) || 0;
+      const minutes = parseInt(document.getElementById('log-minutes').value, 10) || 0;
+      const note = document.getElementById('log-note').value.trim();
+
+      if (count <= 0) {
+        showToast('問題数を1以上で入力してください');
+        return;
+      }
+
+      state.logs.unshift({
+        id: 'log_' + Date.now(),
+        date: getTodayStr(),
+        subject,
+        count,
+        minutes,
+        note
+      });
+      saveState();
+      document.getElementById('log-note').value = '';
+      renderHome();
+      showToast(`${subject} ${count}問を記録しました`);
+    }
+
+    // =========================================================================
+    // 5. ミニ演習（セットアップ・プレイ・結果）
+    // =========================================================================
+    function quickStartRandom15() {
+      if (state.currentTab !== 'quiz') {
+        state.currentTab = 'quiz';
+        ['home', 'quiz', 'memo', 'settings'].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== 'quiz');
+        });
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === 'quiz');
+        });
+      }
+      document.getElementById('quiz-category-select').value = 'すべて';
+      selectQuizMode('random15');
+      startQuizSession();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function selectQuizMode(mode) {
+      state.quizMode = mode;
+      document.querySelectorAll('#quiz-mode-grid .mode-card').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+      updateQuizStartInfo();
+    }
+
+    function toggleShuffleOptions() {
+      state.shuffleOptions = document.getElementById('toggle-shuffle-options').checked;
+    }
+
+    function getCandidateQuizzes() {
+      const cat = document.getElementById('quiz-category-select').value;
+      if (cat === '自作問題のみ') return [...state.customQuizzes];
+      const all = getAllQuizzes();
+      if (cat === 'すべて') return all;
+      return all.filter(q => q.category === cat);
+    }
+
+    function updateQuizStartInfo() {
+      const pool = getCandidateQuizzes();
+      let count = pool.length;
+      if (state.quizMode === 'random15' || state.quizMode === 'weak15') count = Math.min(15, pool.length);
+      if (state.quizMode === 'random5') count = Math.min(5, pool.length);
+      if (state.quizMode === 'random10') count = Math.min(10, pool.length);
+
+      const el = document.getElementById('quiz-target-info');
+      el.textContent = pool.length === 0
+        ? '該当する問題がありません'
+        : `出題予定：${count}問（対象プール：${pool.length}問）`;
+    }
+
+    function showQuizSetup() {
+      state.sessionQuizzes = [];
+      document.getElementById('quiz-setup-view').classList.remove('hidden');
+      document.getElementById('quiz-play-view').classList.add('hidden');
+      document.getElementById('quiz-result-view').classList.add('hidden');
+      document.getElementById('quiz-bank-subtitle').textContent =
+        `内蔵${BUILTIN_QUIZZES.length}問＋自作${state.customQuizzes.length}問（計${getAllQuizzes().length}問）`;
+      updateQuizStartInfo();
+    }
+
+    function startQuizSession() {
+      let pool = getCandidateQuizzes();
+      if (pool.length === 0) {
+        showToast('対象の問題がありません');
+        return;
+      }
+
+      if (state.quizMode === 'random15') {
+        pool = shuffleArray(pool).slice(0, 15);
+      } else if (state.quizMode === 'weak15') {
+        const weak = shuffleArray(pool.filter(q => {
+          const h = state.quizHistory[q.id];
+          return !h || h.lastResult !== 'correct';
+        }));
+        const cleared = shuffleArray(pool.filter(q => {
+          const h = state.quizHistory[q.id];
+          return h && h.lastResult === 'correct';
+        }));
+        pool = [...weak, ...cleared].slice(0, 15);
+      } else if (state.quizMode === 'random5') {
+        pool = shuffleArray(pool).slice(0, 5);
+      } else if (state.quizMode === 'random10') {
+        pool = shuffleArray(pool).slice(0, 10);
+      }
+
+      state.sessionQuizzes = pool.map(q => {
+        if (!state.shuffleOptions) return { ...q };
+        const indexed = q.options.map((opt, idx) => ({ ...opt, isAns: idx === q.answerIndex }));
+        const shuffled = shuffleArray(indexed);
+        return {
+          ...q,
+          options: shuffled.map(({ text, desc }) => ({ text, desc })),
+          answerIndex: shuffled.findIndex(o => o.isAns)
+        };
+      });
+
+      state.sessionIndex = 0;
+      state.sessionCorrect = 0;
+      state.sessionWrongList = [];
+      state.sessionAnswered = false;
+
+      document.getElementById('quiz-setup-view').classList.add('hidden');
+      document.getElementById('quiz-result-view').classList.add('hidden');
+      document.getElementById('quiz-play-view').classList.remove('hidden');
+      renderCurrentQuestion();
+    }
+
+    function abortQuizSession() {
+      showQuizSetup();
+    }
+
+    function renderCurrentQuestion() {
+      const q = state.sessionQuizzes[state.sessionIndex];
+      const total = state.sessionQuizzes.length;
+      state.sessionAnswered = false;
+
+      document.getElementById('play-category-tag').textContent = q.category;
+      document.getElementById('play-progress-text').textContent = `第 ${state.sessionIndex + 1} / ${total} 問`;
+      document.getElementById('play-score-text').textContent = `現在正解：${state.sessionCorrect}問`;
+      document.getElementById('play-progress-bar').style.width = `${Math.round(((state.sessionIndex) / total) * 100)}%`;
+      document.getElementById('play-question-text').textContent = q.question;
+
+      const labels = ['ア', 'イ', 'ウ', 'エ'];
+      const optEl = document.getElementById('play-options-container');
+      optEl.innerHTML = q.options.map((opt, idx) => `
+        <button type="button" class="option-btn" id="opt-btn-${idx}" onclick="answerQuestion(${idx})">
+          <span class="option-badge">${labels[idx]}</span>
+          <span>${escapeHtml(opt.text)}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('play-feedback-area').classList.add('hidden');
+      document.getElementById('play-next-btn').textContent =
+        state.sessionIndex + 1 === total ? '結果を見る' : '次の問題へ →';
+    }
+
+    function answerQuestion(selectedIdx) {
+      if (state.sessionAnswered) return;
+      state.sessionAnswered = true;
+
+      const q = state.sessionQuizzes[state.sessionIndex];
+      const isCorrect = selectedIdx === q.answerIndex;
+      if (isCorrect) {
+        state.sessionCorrect++;
+      } else {
+        state.sessionWrongList.push(q);
+      }
+
+      // 履歴更新
+      if (!state.quizHistory[q.id]) {
+        state.quizHistory[q.id] = { attempts: 0, correct: 0, lastResult: '' };
+      }
+      state.quizHistory[q.id].attempts++;
+      if (isCorrect) state.quizHistory[q.id].correct++;
+      state.quizHistory[q.id].lastResult = isCorrect ? 'correct' : 'wrong';
+      saveState();
+
+      // ボタン状態更新
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-btn-${idx}`);
+        btn.disabled = true;
+        if (idx === q.answerIndex) btn.classList.add('correct');
+        else if (idx === selectedIdx && !isCorrect) btn.classList.add('wrong');
+      });
+
+      // バナー＆全4選択肢解説
+      const banner = document.getElementById('play-result-banner');
+      if (isCorrect) {
+        banner.textContent = '⭕ 正解！';
+        banner.style.backgroundColor = 'var(--success-bg)';
+        banner.style.color = 'var(--success-text)';
+      } else {
+        const labels = ['ア', 'イ', 'ウ', 'エ'];
+        banner.textContent = `❌ 不正解（正解は「${labels[q.answerIndex]}」）`;
+        banner.style.backgroundColor = 'var(--danger-bg)';
+        banner.style.color = 'var(--danger-text)';
+      }
+
+      const labels = ['ア', 'イ', 'ウ', 'エ'];
+      document.getElementById('play-explanations-list').innerHTML = q.options.map((opt, idx) => `
+        <div class="exp-box ${idx === q.answerIndex ? 'is-correct' : ''}">
+          <div style="font-weight:800; margin-bottom:3px;">
+            ${labels[idx]}：${escapeHtml(opt.text)} ${idx === q.answerIndex ? '（正解）' : ''}
+          </div>
+          <div style="color:var(--text-muted); line-height:1.5;">${escapeHtml(opt.desc)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('play-score-text').textContent = `現在正解：${state.sessionCorrect}問`;
+      document.getElementById('play-progress-bar').style.width =
+        `${Math.round(((state.sessionIndex + 1) / state.sessionQuizzes.length) * 100)}%`;
+      document.getElementById('play-feedback-area').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      if (state.sessionIndex + 1 < state.sessionQuizzes.length) {
+        state.sessionIndex++;
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        finishQuizSession();
+      }
+    }
+
+    function finishQuizSession() {
+      const total = state.sessionQuizzes.length;
+      const rate = Math.round((state.sessionCorrect / total) * 100);
+
+      // 学習ログへ自動追加
+      state.logs.unshift({
+        id: 'log_' + Date.now(),
+        date: getTodayStr(),
+        subject: '内蔵ミニ演習',
+        count: total,
+        minutes: Math.max(1, Math.round(total * 0.7)),
+        note: `スコア ${state.sessionCorrect}/${total} (${rate}%)`
+      });
+      saveState();
+
+      document.getElementById('quiz-play-view').classList.add('hidden');
+      document.getElementById('quiz-result-view').classList.remove('hidden');
+      document.getElementById('result-score-big').textContent = `${state.sessionCorrect} / ${total} 問`;
+      document.getElementById('result-rate-text').textContent = `正答率 ${rate}%`;
+
+      const wrongEl = document.getElementById('result-wrong-list');
+      if (state.sessionWrongList.length === 0) {
+        wrongEl.innerHTML = '<p style="text-align:center; font-size:13px; color:var(--success-text); font-weight:700; padding:12px 0;">全問正解です！素晴らしい結果です。</p>';
+      } else {
+        wrongEl.innerHTML = state.sessionWrongList.map(q => `
+          <div class="list-item">
+            <span class="tag" style="margin-bottom:4px;">${escapeHtml(q.category)}</span>
+            <div style="font-size:13px; font-weight:700; margin-bottom:4px;">${escapeHtml(q.question)}</div>
+            <div style="font-size:12px; color:var(--success-text); font-weight:700;">正解：${escapeHtml(q.options[q.answerIndex].text)}</div>
+          </div>
+        `).join('');
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function addCurrentQuestionToMemo() {
+      const q = state.sessionQuizzes[state.sessionIndex];
+      const term = q.memoTerm || q.options[q.answerIndex].text;
+      const desc = q.memoDesc || q.options[q.answerIndex].desc;
+      if (state.memos.some(m => m.term === term)) {
+        showToast('すでに用語メモに登録されています');
+        return;
+      }
+      state.memos.unshift({ id: 'm_' + Date.now(), term, category: q.category, desc });
+      saveState();
+      showToast('用語メモに保存しました');
+    }
+
+    // =========================================================================
+    // 6. 用語メモ帳（検索・暗記モード・追加・編集・削除）
+    // =========================================================================
+    function renderMemos() {
+      const keyword = document.getElementById('memo-search-input').value.trim().toLowerCase();
+      const catFilter = document.getElementById('memo-category-filter').value;
+      const isMemorize = document.getElementById('toggle-memorize-mode').checked;
+
+      const filtered = state.memos.filter(m => {
+        const matchCat = catFilter === 'すべて' || m.category === catFilter;
+        const matchKw = !keyword || m.term.toLowerCase().includes(keyword) || m.desc.toLowerCase().includes(keyword);
+        return matchCat && matchKw;
+      });
+
+      const container = document.getElementById('memo-list-container');
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="card" style="text-align:center; color:var(--text-muted); font-size:13px;">該当する用語メモがありません</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(m => `
+        <div class="card">
+          <div class="flex-between">
+            <span class="tag">${escapeHtml(m.category)}</span>
+            <div class="flex-row">
+              <button type="button" class="btn btn-secondary btn-sm" style="min-height:30px; padding:4px 10px;" onclick="openMemoModal('${m.id}')">編集</button>
+              <button type="button" class="btn btn-danger-soft btn-sm" style="min-height:30px; padding:4px 10px;" onclick="deleteMemo('${m.id}')">削除</button>
+            </div>
+          </div>
+          <div style="font-size:15px; font-weight:800; margin-top:8px;">${escapeHtml(m.term)}</div>
+          <div class="memo-desc ${isMemorize ? 'masked' : ''}" onclick="this.classList.toggle('masked')">
+            ${escapeHtml(m.desc)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openMemoModal(editId = null) {
+      const target = editId ? state.memos.find(m => m.id === editId) : null;
+      const catOpts = CATEGORIES.map(c =>
+        `<option value="${c}" ${target && target.category === c ? 'selected' : ''}>${c}</option>`
+      ).join('');
+
+      openModal(`
+        <div class="flex-between" style="margin-bottom:12px;">
+          <h3 class="card-title" style="margin:0;">${target ? '用語メモを編集' : '用語メモを追加'}</h3>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">閉じる</button>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="form-label">カテゴリ</label>
+          <select id="memo-f-cat" class="form-control">${catOpts}</select>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="form-label">用語名 *</label>
+          <input type="text" id="memo-f-term" class="form-control" value="${target ? escapeHtml(target.term) : ''}" placeholder="例：OCSPステープリング" />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label class="form-label">解説・ポイント *</label>
+          <textarea id="memo-f-desc" class="form-control" placeholder="試験で問われるポイントを入力...">${target ? escapeHtml(target.desc) : ''}</textarea>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" onclick="saveMemo('${editId || ''}')">${target ? '更新する' : '保存する'}</button>
+      `);
+    }
+
+    function saveMemo(editId) {
+      const category = document.getElementById('memo-f-cat').value;
+      const term = document.getElementById('memo-f-term').value.trim();
+      const desc = document.getElementById('memo-f-desc').value.trim();
+      if (!term || !desc) {
+        showToast('用語名と解説を入力してください');
+        return;
+      }
+      if (editId) {
+        const target = state.memos.find(m => m.id === editId);
+        if (target) { target.category = category; target.term = term; target.desc = desc; }
+        showToast('用語メモを更新しました');
+      } else {
+        state.memos.unshift({ id: 'm_' + Date.now(), term, category, desc });
+        showToast('用語メモを追加しました');
+      }
+      saveState();
+      closeModal();
+      renderMemos();
+    }
+
+    function deleteMemo(id) {
+      state.memos = state.memos.filter(m => m.id !== id);
+      saveState();
+      renderMemos();
+      showToast('用語メモを削除しました');
+    }
+
+    // =========================================================================
+    // 7. 自作問題管理 ＆ 履歴・設定・バックアップ
+    // =========================================================================
+    function renderSettings() {
+      document.getElementById('settings-custom-count').textContent = state.customQuizzes.length;
+
+      const cqList = document.getElementById('settings-custom-list');
+      if (state.customQuizzes.length === 0) {
+        cqList.innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:10px 0;">自作問題はまだ登録されていません。</p>';
+      } else {
+        cqList.innerHTML = state.customQuizzes.map(q => `
+          <div class="list-item flex-between">
+            <div style="min-width:0; flex:1;">
+              <span class="tag">${escapeHtml(q.category)}</span>
+              <div style="font-size:13px; font-weight:700; margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(q.question)}</div>
+            </div>
+            <div class="flex-row" style="flex-shrink:0;">
+              <button type="button" class="btn btn-secondary btn-sm" style="min-height:30px; padding:4px 8px;" onclick="openCustomQuestionModal('${q.id}')">編集</button>
+              <button type="button" class="btn btn-danger-soft btn-sm" style="min-height:30px; padding:4px 8px;" onclick="deleteCustomQuestion('${q.id}')">削除</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const logList = document.getElementById('settings-log-list');
+      if (state.logs.length === 0) {
+        logList.innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:10px 0;">学習ログはまだありません。</p>';
+      } else {
+        logList.innerHTML = state.logs.slice(0, 20).map(l => `
+          <div class="list-item flex-between">
+            <div>
+              <div style="font-size:12px; font-weight:800;">${escapeHtml(l.date)} ・ ${escapeHtml(l.subject)}</div>
+              <div style="font-size:11px; color:var(--text-muted);">${l.count}問 / ${l.minutes || 0}分 ${l.note ? '・' + escapeHtml(l.note) : ''}</div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" style="min-height:28px; padding:2px 8px;" onclick="deleteLog('${l.id}')">削除</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function deleteLog(id) {
+      state.logs = state.logs.filter(l => l.id !== id);
+      saveState();
+      renderSettings();
+      renderHome();
+      showToast('ログを削除しました');
+    }
+
+    function openCustomQuestionModal(editId = null) {
+      const target = editId ? state.customQuizzes.find(q => q.id === editId) : null;
+      const catOpts = CATEGORIES.map(c =>
+        `<option value="${c}" ${target && target.category === c ? 'selected' : ''}>${c}</option>`
+      ).join('');
+      const labels = ['ア', 'イ', 'ウ', 'エ'];
+
+      openModal(`
+        <div class="flex-between" style="margin-bottom:12px;">
+          <h3 class="card-title" style="margin:0;">${target ? '自作問題を編集' : '自作4択問題を追加'}</h3>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">閉じる</button>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="form-label">カテゴリ</label>
+          <select id="cq-cat" class="form-control">${catOpts}</select>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="form-label">問題文 *</label>
+          <textarea id="cq-q" class="form-control" placeholder="問題文を入力...">${target ? escapeHtml(target.question) : ''}</textarea>
+        </div>
+        ${labels.map((lbl, i) => `
+          <div class="list-item" style="margin-bottom:8px;">
+            <div class="flex-between" style="margin-bottom:6px;">
+              <span style="font-size:12px; font-weight:800;">選択肢 ${lbl} *</span>
+              <label style="font-size:12px; font-weight:700; color:var(--success-text); display:flex; align-items:center; gap:4px;">
+                <input type="radio" name="cq-ans" value="${i}" ${(target ? target.answerIndex === i : i === 0) ? 'checked' : ''} />
+                正解にする
+              </label>
+            </div>
+            <input type="text" id="cq-opt-${i}" class="form-control" style="margin-bottom:6px;" value="${target ? escapeHtml(target.options[i].text) : ''}" placeholder="選択肢のテキスト" />
+            <input type="text" id="cq-desc-${i}" class="form-control" value="${target ? escapeHtml(target.options[i].desc) : ''}" placeholder="この選択肢の解説（任意）" />
+          </div>
+        `).join('')}
+        <button type="button" class="btn btn-primary btn-block" style="margin-top:8px;" onclick="saveCustomQuestion('${editId || ''}')">${target ? '更新する' : '追加する'}</button>
+      `);
+    }
+
+    function saveCustomQuestion(editId) {
+      const category = document.getElementById('cq-cat').value;
+      const question = document.getElementById('cq-q').value.trim();
+      const ansRadio = document.querySelector('input[name="cq-ans"]:checked');
+      const answerIndex = ansRadio ? parseInt(ansRadio.value, 10) : 0;
+
+      const options = [];
+      for (let i = 0; i < 4; i++) {
+        const text = document.getElementById(`cq-opt-${i}`).value.trim();
+        const desc = document.getElementById(`cq-desc-${i}`).value.trim() || '（解説未設定）';
+        if (!text) {
+          showToast('4つの選択肢をすべて入力してください');
+          return;
+        }
+        options.push({ text, desc });
+      }
+      if (!question) {
+        showToast('問題文を入力してください');
+        return;
+      }
+
+      if (editId) {
+        const target = state.customQuizzes.find(q => q.id === editId);
+        if (target) {
+          target.category = category;
+          target.question = question;
+          target.options = options;
+          target.answerIndex = answerIndex;
+          target.memoTerm = options[answerIndex].text;
+          target.memoDesc = options[answerIndex].desc;
+        }
+        showToast('自作問題を更新しました');
+      } else {
+        state.customQuizzes.unshift({
+          id: 'cq_' + Date.now(),
+          category,
+          question,
+          options,
+          answerIndex,
+          memoTerm: options[answerIndex].text,
+          memoDesc: options[answerIndex].desc,
+          isCustom: true
+        });
+        showToast('自作問題を追加しました');
+      }
+      saveState();
+      closeModal();
+      renderHome();
+      renderSettings();
+      if (state.currentTab === 'quiz' && state.sessionQuizzes.length === 0) showQuizSetup();
+    }
+
+    function deleteCustomQuestion(id) {
+      state.customQuizzes = state.customQuizzes.filter(q => q.id !== id);
+      saveState();
+      renderSettings();
+      renderHome();
+      showToast('自作問題を削除しました');
+    }
+
+    // バックアップ（コピー・ダウンロード・インポート）
+    function getBackupJsonString() {
+      return JSON.stringify({
+        exportedAt: new Date().toISOString(),
+        logs: state.logs,
+        memos: state.memos,
+        quizHistory: state.quizHistory,
+        customQuizzes: state.customQuizzes
+      }, null, 2);
+    }
+
+    function copyBackupJson() {
+      const text = getBackupJsonString();
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('バックアップJSONをコピーしました');
+      } catch (e) {
+        showToast('コピーに失敗しました');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadBackupJson() {
+      const blob = new Blob([getBackupJsonString()], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sc_study_backup_${getTodayStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('バックアップファイルを保存しました');
+    }
+
+    function openImportModal() {
+      openModal(`
+        <div class="flex-between" style="margin-bottom:10px;">
+          <h3 class="card-title" style="margin:0;">JSONデータから復元</h3>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">閉じる</button>
+        </div>
+        <p class="card-sub" style="margin-bottom:10px;">コピーしたJSONを貼り付けるか、バックアップファイルを選択してください。</p>
+        <input type="file" accept=".json,application/json" class="form-control" style="margin-bottom:10px;" onchange="handleImportFile(event)" />
+        <textarea id="import-json-text" class="form-control" rows="6" placeholder='{"logs": [...], ...}' style="margin-bottom:12px;"></textarea>
+        <button type="button" class="btn btn-primary btn-block" onclick="executeImport()">このデータで復元する</button>
+      `);
+    }
+
+    function handleImportFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        document.getElementById('import-json-text').value = ev.target.result;
+      };
+      reader.readAsText(file);
+    }
+
+    function executeImport() {
+      try {
+        const raw = document.getElementById('import-json-text').value.trim();
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.logs)) state.logs = parsed.logs;
+        if (Array.isArray(parsed.memos)) state.memos = parsed.memos;
+        if (parsed.quizHistory && typeof parsed.quizHistory === 'object') state.quizHistory = parsed.quizHistory;
+        if (Array.isArray(parsed.customQuizzes)) state.customQuizzes = parsed.customQuizzes;
+        saveState();
+        closeModal();
+        renderHome();
+        renderSettings();
+        showToast('データを復元しました');
+      } catch (err) {
+        showToast('JSONの形式が正しくありません');
+      }
+    }
+
+    function openResetConfirmModal() {
+      openModal(`
+        <h3 class="card-title" style="color:var(--danger-text); margin-bottom:8px;">成績データをリセットしますか？</h3>
+        <p class="card-sub" style="margin-bottom:16px;">ミニ演習の正誤履歴と学習ログがすべて削除されます。この操作は取り消せません。（自作問題・用語メモは保持されます）</p>
+        <div class="grid-2">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">キャンセル</button>
+          <button type="button" class="btn btn-danger-soft" onclick="executeReset()">リセット実行</button>
+        </div>
+      `);
+    }
+
+    function executeReset() {
+      state.logs = [];
+      state.quizHistory = {};
+      saveState();
+      closeModal();
+      renderHome();
+      renderSettings();
+      showToast('成績と学習ログをリセットしました');
+    }
+
+    // =========================================================================
+    // 8. 初期化
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderHome();
+    });
+  </script>
+</body>
+</html>
