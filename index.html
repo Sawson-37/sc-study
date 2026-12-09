@@ -711,6 +711,111 @@
     .list-item + .list-item {
       margin-top: 8px;
     }
+
+    /* =========================================
+       キャラクター育成 ＆ 進化図鑑
+    ========================================= */
+    @keyframes petFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .pet-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pet-stage-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .pet-avatar-box {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 45%, #eef2ff 0%, #e0e7ff 100%);
+      border: 1.5px solid var(--primary-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pet-float {
+      animation: petFloat 2.8s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pet-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .pet-mini-feedback {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      animation: popIn 0.25s ease-out;
+    }
+
+    .exp-badge {
+      display: inline-block;
+      background-color: var(--warn);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .dex-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .dex-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      text-align: center;
+      background-color: var(--surface-sub);
+    }
+
+    .dex-item.unlocked {
+      background-color: #ffffff;
+      border-color: var(--primary-border);
+    }
+
+    .dex-silhouette svg {
+      filter: brightness(0) opacity(0.22);
+    }
   </style>
 </head>
 <body>
@@ -741,6 +846,38 @@
          TAB 1: ホーム
     ========================================== -->
     <section id="tab-home" class="section-stack">
+
+      <!-- キャラクター育成カード -->
+      <div class="pet-card">
+        <div class="pet-stage-row">
+          <div class="pet-avatar-box">
+            <div class="pet-float" id="home-pet-svg"></div>
+          </div>
+          <div style="flex:1; min-width:0;">
+            <div class="flex-between" style="margin-bottom:4px;">
+              <div class="flex-row" style="gap:6px; min-width:0;">
+                <span id="home-pet-name" style="font-size:17px; font-weight:800; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">セキたま</span>
+                <button type="button" class="btn btn-secondary btn-sm" style="min-height:26px; padding:2px 8px; font-size:11px;" onclick="openPetNameModal()">名前変更</button>
+              </div>
+            </div>
+            <div class="flex-row" style="margin-bottom:6px; flex-wrap:wrap; gap:6px;">
+              <span class="pet-meta-pill" id="home-pet-level">Lv.1</span>
+              <span id="home-pet-stage" style="font-size:12px; font-weight:700; color:var(--primary);">セキュリティのたまご</span>
+            </div>
+            <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;" class="flex-between">
+              <span id="home-pet-exp-text">次のLvまで 40 EXP</span>
+              <span style="font-weight:700; color:var(--warn);">今日 +<span id="home-pet-today-exp">0</span> EXP</span>
+            </div>
+            <div class="progress-track" style="height:8px;">
+              <div id="home-pet-exp-bar" class="progress-fill" style="width:0%; background:linear-gradient(90deg, #4f46e5, #818cf8);"></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex-between" style="padding-top:10px; border-top:1px solid var(--border);">
+          <span style="font-size:12px; font-weight:700; color:var(--text-muted);" id="home-pet-comment">「今日も1問からコツコツ育てよう！」</span>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; flex-shrink:0;" onclick="openPetDexModal()">進化図鑑</button>
+        </div>
+      </div>
 
       <!-- ヒーロー：ランダム15問クイックスタート -->
       <div class="card-hero">
@@ -942,6 +1079,23 @@
           <!-- 回答後フィードバック＆全4選択肢解説 -->
           <div id="play-feedback-area" class="hidden" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);">
             <div id="play-result-banner" style="padding:10px 12px; border-radius:10px; font-weight:800; font-size:14px; margin-bottom:10px;"></div>
+            <!-- リアルタイム育成演出 -->
+            <div id="play-pet-feedback" class="pet-mini-feedback">
+              <div id="play-pet-svg" class="pet-float" style="width:52px; height:52px; flex-shrink:0;"></div>
+              <div style="flex:1; min-width:0;">
+                <div class="flex-between" style="margin-bottom:4px;">
+                  <span id="play-pet-speech" style="font-size:12px; font-weight:800; color:var(--text);">ナイス解答！</span>
+                  <span id="play-pet-exp-gain" class="exp-badge">+15 EXP</span>
+                </div>
+                <div class="flex-between" style="font-size:11px; color:var(--text-muted); margin-bottom:3px;">
+                  <span id="play-pet-lv-label">Lv.1</span>
+                  <span id="play-pet-next-label">次まで 25 EXP</span>
+                </div>
+                <div class="progress-track" style="height:6px;">
+                  <div id="play-pet-exp-bar" class="progress-fill" style="width:0%;"></div>
+                </div>
+              </div>
+            </div>
             <div style="font-size:12px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">全4選択肢の解説</div>
             <div id="play-explanations-list"></div>
 
@@ -1826,6 +1980,124 @@
     ];
 
     // =========================================================================
+    // 1.5 キャラクター育成（6段階進化・インラインSVG）
+    // =========================================================================
+    const PET_STAGES = [
+      { stage: 0, minLv: 1,  name: 'セキュリティのたまご', desc: '知識を吸収して孵化を待つたまご。' },
+      { stage: 1, minLv: 3,  name: '見習いファイアウォール', desc: '小さな盾を構えた元気な守護精霊。' },
+      { stage: 2, minLv: 6,  name: 'パケット探偵', desc: '虫眼鏡で不審な通信を見抜く名探偵。' },
+      { stage: 3, minLv: 10, name: '暗号の守護者', desc: '黄金の鍵とマントで秘密を守り抜く。' },
+      { stage: 4, minLv: 15, name: 'ゼロトラスト騎士', desc: 'あらゆる脅威を検証し退ける精鋭騎士。' },
+      { stage: 5, minLv: 22, name: '伝説のセキスペマスター', desc: '王冠と黄金の盾を授かった究極の守護者。' }
+    ];
+
+    function getPetSvg(stageIdx, size = 76) {
+      const svgs = [
+        // Stage 0: セキュリティのたまご（ヒビ入りたまご）
+        `<svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="50" cy="86" rx="24" ry="6" fill="#c7d2fe"/>
+          <path d="M50 14C32 14 22 38 22 58C22 76 34 86 50 86C66 86 78 76 78 58C78 38 68 14 50 14Z" fill="#ffffff" stroke="#4f46e5" stroke-width="4"/>
+          <path d="M26 52L38 45L46 55L57 44L66 53L76 47" stroke="#6366f1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="42" cy="66" r="3" fill="#1e293b"/>
+          <circle cx="58" cy="66" r="3" fill="#1e293b"/>
+          <path d="M46 72Q50 75 54 72" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="35" cy="70" r="3.5" fill="#fca5a5" opacity="0.6"/>
+          <circle cx="65" cy="70" r="3.5" fill="#fca5a5" opacity="0.6"/>
+        </svg>`,
+        // Stage 1: 見習いファイアウォール（精霊＋小さな盾）
+        `<svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="48" cy="88" rx="26" ry="6" fill="#c7d2fe"/>
+          <circle cx="48" cy="54" r="28" fill="#818cf8" stroke="#3730a3" stroke-width="3.5"/>
+          <path d="M42 27L48 15L54 27" fill="#a5b4fc" stroke="#3730a3" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="38" cy="52" r="3.5" fill="#ffffff"/>
+          <circle cx="56" cy="52" r="3.5" fill="#ffffff"/>
+          <circle cx="39" cy="52" r="1.8" fill="#1e293b"/>
+          <circle cx="57" cy="52" r="1.8" fill="#1e293b"/>
+          <path d="M43 61Q47 65 51 61" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M64 48L82 54V66C82 75 74 81 73 82C72 81 64 75 64 66V48Z" fill="#34d399" stroke="#065f46" stroke-width="3"/>
+          <path d="M70 65L73 68L78 61" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+        // Stage 2: パケット探偵（帽子＋虫眼鏡）
+        `<svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="48" cy="88" rx="26" ry="6" fill="#c7d2fe"/>
+          <circle cx="46" cy="58" r="26" fill="#60a5fa" stroke="#1e3a8a" stroke-width="3.5"/>
+          <path d="M22 40H70L62 24H30L22 40Z" fill="#92400e" stroke="#451a03" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="18" y="38" width="56" height="6" rx="3" fill="#b45309" stroke="#451a03" stroke-width="2.5"/>
+          <circle cx="37" cy="56" r="3.5" fill="#1e293b"/>
+          <circle cx="54" cy="56" r="3.5" fill="#1e293b"/>
+          <path d="M42 65Q46 68 50 65" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="75" cy="58" r="11" fill="#e0f2fe" stroke="#0369a1" stroke-width="3.5"/>
+          <line x1="83" y1="67" x2="92" y2="78" stroke="#0369a1" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>`,
+        // Stage 3: 暗号の守護者（マント＋黄金の鍵）
+        `<svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="48" cy="90" rx="28" ry="5" fill="#c7d2fe"/>
+          <path d="M22 84L30 46H66L74 84H22Z" fill="#4338ca" stroke="#1e1b4b" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="48" cy="44" r="21" fill="#e0e7ff" stroke="#3730a3" stroke-width="3.5"/>
+          <path d="M28 40L48 22L68 40" fill="#4f46e5" stroke="#1e1b4b" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="41" cy="46" r="3" fill="#1e293b"/>
+          <circle cx="55" cy="46" r="3" fill="#1e293b"/>
+          <circle cx="78" cy="48" r="8" fill="#fbbf24" stroke="#92400e" stroke-width="3"/>
+          <line x1="78" y1="56" x2="78" y2="78" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="78" y1="68" x2="86" y2="68" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+          <line x1="78" y1="74" x2="84" y2="74" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+        </svg>`,
+        // Stage 4: ゼロトラスト騎士（兜・シールド・光輪）
+        `<svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="40" stroke="#818cf8" stroke-width="2" stroke-dasharray="6 4"/>
+          <path d="M26 84L32 48H68L74 84H26Z" fill="#312e81" stroke="#1e1b4b" stroke-width="3"/>
+          <path d="M30 46C30 30 38 22 50 22C62 22 70 30 70 46V54H30V46Z" fill="#cbd5e1" stroke="#334155" stroke-width="3.5"/>
+          <rect x="36" y="40" width="28" height="7" rx="3" fill="#0f172a"/>
+          <circle cx="43" cy="43.5" r="2" fill="#38bdf8"/>
+          <circle cx="57" cy="43.5" r="2" fill="#38bdf8"/>
+          <path d="M50 14V24" stroke="#4f46e5" stroke-width="5" stroke-linecap="round"/>
+          <path d="M62 50L86 57V72C86 83 75 90 74 91C73 90 62 83 62 72V50Z" fill="#4f46e5" stroke="#1e1b4b" stroke-width="3"/>
+          <path d="M69 70L73 74L80 65" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+        // Stage 5: 伝説のセキスペマスター（王冠・黄金の盾・オーラ）
+        `<svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="44" fill="#fef3c7" opacity="0.55"/>
+          <circle cx="50" cy="50" r="38" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <path d="M24 86L32 48H68L76 86H24Z" fill="#4f46e5" stroke="#312e81" stroke-width="3"/>
+          <circle cx="50" cy="48" r="20" fill="#ffffff" stroke="#4f46e5" stroke-width="3.5"/>
+          <path d="M32 30L37 16L50 24L63 16L68 30H32Z" fill="#fbbf24" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="43" cy="48" r="3" fill="#1e293b"/>
+          <circle cx="57" cy="48" r="3" fill="#1e293b"/>
+          <path d="M45 55Q50 59 55 55" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M62 48L88 55V72C88 84 76 91 75 92C74 91 62 84 62 72V48Z" fill="#fbbf24" stroke="#92400e" stroke-width="3"/>
+          <path d="M70 70L74 74L82 64" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      ];
+      return svgs[Math.max(0, Math.min(stageIdx, svgs.length - 1))];
+    }
+
+    function calcLevelInfo(totalExp) {
+      let lv = 1;
+      let rem = Math.max(0, Math.floor(totalExp || 0));
+      while (true) {
+        const need = 40 + (lv - 1) * 15;
+        if (rem >= need) {
+          rem -= need;
+          lv++;
+        } else {
+          let stageIdx = 0;
+          for (let i = PET_STAGES.length - 1; i >= 0; i--) {
+            if (lv >= PET_STAGES[i].minLv) { stageIdx = i; break; }
+          }
+          return {
+            level: lv,
+            stageIdx,
+            stage: PET_STAGES[stageIdx],
+            currentInLv: rem,
+            needForNext: need,
+            toNext: need - rem,
+            pct: Math.round((rem / need) * 100)
+          };
+        }
+      }
+    }
+
+    // =========================================================================
     // 2. 状態管理 ＆ LocalStorage 永続化
     // =========================================================================
     const STORAGE_KEY = 'sc_study_companion_v3';
@@ -1835,6 +2107,13 @@
       memos: [],           // { id, term, category, desc }
       quizHistory: {},     // { [quizId]: { attempts, correct, lastResult: 'correct'|'wrong' } }
       customQuizzes: [],   // 自作問題配列
+      pet: {               // キャラクター育成データ
+        name: 'セキたま',
+        exp: 0,
+        todayDate: '',
+        todayExp: 0,
+        maxStageUnlocked: 0
+      },
       // UI状態（非永続）
       currentTab: 'home',
       quizMode: 'random15',
@@ -1842,9 +2121,24 @@
       sessionQuizzes: [],
       sessionIndex: 0,
       sessionCorrect: 0,
+      sessionCombo: 0,
       sessionWrongList: [],
       sessionAnswered: false
     };
+
+    function normalizePetState(petData) {
+      const today = getTodayStr();
+      const base = (petData && typeof petData === 'object') ? petData : {};
+      const exp = Math.max(0, Number(base.exp) || 0);
+      const info = calcLevelInfo(exp);
+      return {
+        name: (typeof base.name === 'string' && base.name.trim()) ? base.name.trim() : 'セキたま',
+        exp,
+        todayDate: base.todayDate === today ? today : today,
+        todayExp: base.todayDate === today ? (Number(base.todayExp) || 0) : 0,
+        maxStageUnlocked: Math.max(Number(base.maxStageUnlocked) || 0, info.stageIdx)
+      };
+    }
 
     function loadState() {
       try {
@@ -1855,11 +2149,14 @@
           state.memos = Array.isArray(parsed.memos) ? parsed.memos : [...DEFAULT_MEMOS];
           state.quizHistory = parsed.quizHistory && typeof parsed.quizHistory === 'object' ? parsed.quizHistory : {};
           state.customQuizzes = Array.isArray(parsed.customQuizzes) ? parsed.customQuizzes : [];
+          state.pet = normalizePetState(parsed.pet);
         } else {
           state.memos = [...DEFAULT_MEMOS];
+          state.pet = normalizePetState(null);
         }
       } catch (e) {
         state.memos = [...DEFAULT_MEMOS];
+        state.pet = normalizePetState(null);
       }
     }
 
@@ -1869,11 +2166,109 @@
           logs: state.logs,
           memos: state.memos,
           quizHistory: state.quizHistory,
-          customQuizzes: state.customQuizzes
+          customQuizzes: state.customQuizzes,
+          pet: state.pet
         }));
       } catch (e) {
         showToast('保存に失敗しました（ストレージ容量上限等）');
       }
+    }
+
+    function awardExp(amount, showCelebration = true) {
+      if (amount <= 0) return { leveledUp: false, evolved: false, info: calcLevelInfo(state.pet.exp) };
+      const today = getTodayStr();
+      if (state.pet.todayDate !== today) {
+        state.pet.todayDate = today;
+        state.pet.todayExp = 0;
+      }
+      const before = calcLevelInfo(state.pet.exp);
+      state.pet.exp += amount;
+      state.pet.todayExp += amount;
+      const after = calcLevelInfo(state.pet.exp);
+      if (after.stageIdx > state.pet.maxStageUnlocked) {
+        state.pet.maxStageUnlocked = after.stageIdx;
+      }
+      saveState();
+
+      const leveledUp = after.level > before.level;
+      const evolved = after.stageIdx > before.stageIdx;
+      if (showCelebration && (leveledUp || evolved)) {
+        openLevelUpModal(before, after, evolved);
+      }
+      return { leveledUp, evolved, before, after };
+    }
+
+    function openLevelUpModal(before, after, evolved) {
+      openModal(`
+        <div style="text-align:center;">
+          <div style="font-size:12px; font-weight:800; color:${evolved ? '#d97706' : 'var(--primary)'}; margin-bottom:4px;">
+            ${evolved ? '✨ EVOLVED! 進化しました！ ✨' : '🎉 LEVEL UP! 🎉'}
+          </div>
+          <h3 style="font-size:20px; font-weight:800; margin:0 0 12px;">
+            ${escapeHtml(state.pet.name)} が Lv.${after.level} に！
+          </h3>
+          <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:12px;">
+            ${evolved ? `<div style="opacity:0.55;">${getPetSvg(before.stageIdx, 64)}</div><div style="font-size:20px; font-weight:800; color:var(--primary);">→</div>` : ''}
+            <div class="pet-float">${getPetSvg(after.stageIdx, 96)}</div>
+          </div>
+          <div style="background:var(--primary-light); border:1px solid var(--primary-border); border-radius:12px; padding:10px; margin-bottom:16px;">
+            <div style="font-size:13px; font-weight:800; color:var(--primary);">${escapeHtml(after.stage.name)}</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${escapeHtml(after.stage.desc)}</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" onclick="closeModal()">やったね！続ける</button>
+        </div>
+      `);
+    }
+
+    function openPetNameModal() {
+      openModal(`
+        <div class="flex-between" style="margin-bottom:12px;">
+          <h3 class="card-title" style="margin:0;">キャラクターの名前を変更</h3>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">閉じる</button>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label class="form-label">新しい名前（12文字まで）</label>
+          <input type="text" id="pet-name-input" class="form-control" maxlength="12" value="${escapeHtml(state.pet.name)}" />
+        </div>
+        <button type="button" class="btn btn-primary btn-block" onclick="savePetName()">保存する</button>
+      `);
+    }
+
+    function savePetName() {
+      const val = document.getElementById('pet-name-input').value.trim();
+      if (!val) { showToast('名前を入力してください'); return; }
+      state.pet.name = val;
+      saveState();
+      closeModal();
+      renderHome();
+      showToast(`名前を「${val}」に変更しました`);
+    }
+
+    function openPetDexModal() {
+      const info = calcLevelInfo(state.pet.exp);
+      const maxUnlocked = Math.max(state.pet.maxStageUnlocked, info.stageIdx);
+      const gridHtml = PET_STAGES.map(st => {
+        const unlocked = st.stage <= maxUnlocked;
+        return `
+          <div class="dex-item ${unlocked ? 'unlocked' : ''}">
+            <div class="${unlocked ? '' : 'dex-silhouette'}" style="display:flex; justify-content:center; margin-bottom:6px;">
+              ${getPetSvg(st.stage, 64)}
+            </div>
+            <div style="font-size:11px; font-weight:800; color:var(--primary);">Lv.${st.minLv}〜</div>
+            <div style="font-size:12px; font-weight:800; margin-top:2px;">${unlocked ? escapeHtml(st.name) : '？？？'}</div>
+            <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">${unlocked ? escapeHtml(st.desc) : `Lv.${st.minLv}で解放`}</div>
+          </div>
+        `;
+      }).join('');
+
+      openModal(`
+        <div class="flex-between" style="margin-bottom:6px;">
+          <h3 class="card-title" style="margin:0;">進化図鑑（${maxUnlocked + 1} / ${PET_STAGES.length} 解放）</h3>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">閉じる</button>
+        </div>
+        <p class="card-sub">問題を解いたりログを記録するとEXPが貯まって進化します。</p>
+        <div class="dex-grid">${gridHtml}</div>
+      `);
     }
 
     function getAllQuizzes() {
@@ -1977,6 +2372,22 @@
       const allQ = getAllQuizzes();
       document.getElementById('header-pool-badge').textContent = `全${allQ.length}問`;
 
+      // キャラクター育成カード更新
+      const petInfo = calcLevelInfo(state.pet.exp);
+      const today = getTodayStr();
+      const todayExp = state.pet.todayDate === today ? state.pet.todayExp : 0;
+      document.getElementById('home-pet-svg').innerHTML = getPetSvg(petInfo.stageIdx, 74);
+      document.getElementById('home-pet-name').textContent = state.pet.name;
+      document.getElementById('home-pet-level').textContent = `Lv.${petInfo.level}`;
+      document.getElementById('home-pet-stage').textContent = petInfo.stage.name;
+      document.getElementById('home-pet-exp-text').textContent = `次のLvまで ${petInfo.toNext} EXP`;
+      document.getElementById('home-pet-today-exp').textContent = todayExp;
+      document.getElementById('home-pet-exp-bar').style.width = `${petInfo.pct}%`;
+      const commentEl = document.getElementById('home-pet-comment');
+      if (todayExp >= 150) commentEl.textContent = '「すごいペース！進化が近いよ！」';
+      else if (todayExp > 0) commentEl.textContent = '「いい調子！今日も成長中だね！」';
+      else commentEl.textContent = '「今日も1問からコツコツ育てよう！」';
+
       // 累計学習問題数（ログ合計）
       const totalLogged = state.logs.reduce((sum, l) => sum + (Number(l.count) || 0), 0);
       document.getElementById('home-total-solved').textContent = totalLogged;
@@ -2044,10 +2455,11 @@
         minutes,
         note
       });
-      saveState();
+      const gainedExp = count * 5;
+      awardExp(gainedExp, true);
       document.getElementById('log-note').value = '';
       renderHome();
-      showToast(`${subject} ${count}問を記録しました`);
+      showToast(`${subject} ${count}問を記録（+${gainedExp} EXP！）`);
     }
 
     // =========================================================================
@@ -2150,6 +2562,7 @@
 
       state.sessionIndex = 0;
       state.sessionCorrect = 0;
+      state.sessionCombo = 0;
       state.sessionWrongList = [];
       state.sessionAnswered = false;
 
@@ -2196,9 +2609,16 @@
       const isCorrect = selectedIdx === q.answerIndex;
       if (isCorrect) {
         state.sessionCorrect++;
+        state.sessionCombo++;
       } else {
+        state.sessionCombo = 0;
         state.sessionWrongList.push(q);
       }
+
+      // EXP計算（正解+15＋コンボボーナス、不正解でも復習+5）
+      const comboBonus = isCorrect && state.sessionCombo >= 2 ? Math.min(state.sessionCombo - 1, 5) * 3 : 0;
+      const gain = isCorrect ? (15 + comboBonus) : 5;
+      const expRes = awardExp(gain, true);
 
       // 履歴更新
       if (!state.quizHistory[q.id]) {
@@ -2208,6 +2628,17 @@
       if (isCorrect) state.quizHistory[q.id].correct++;
       state.quizHistory[q.id].lastResult = isCorrect ? 'correct' : 'wrong';
       saveState();
+
+      // リアルタイム育成演出を更新
+      const petInfo = expRes.after;
+      document.getElementById('play-pet-svg').innerHTML = getPetSvg(petInfo.stageIdx, 50);
+      document.getElementById('play-pet-exp-gain').textContent = `+${gain} EXP`;
+      document.getElementById('play-pet-lv-label').textContent = `Lv.${petInfo.level} ${petInfo.stage.name}`;
+      document.getElementById('play-pet-next-label').textContent = `次まで ${petInfo.toNext} EXP`;
+      document.getElementById('play-pet-exp-bar').style.width = `${petInfo.pct}%`;
+      let speech = isCorrect ? 'ナイス正解！ぐんぐん成長中！' : '解説を読んで経験値ゲット！';
+      if (comboBonus > 0) speech = `${state.sessionCombo}連続正解コンボ！(+${comboBonus}ボーナス)`;
+      document.getElementById('play-pet-speech').textContent = speech;
 
       // ボタン状態更新
       q.options.forEach((_, idx) => {
@@ -2379,12 +2810,13 @@
       if (editId) {
         const target = state.memos.find(m => m.id === editId);
         if (target) { target.category = category; target.term = term; target.desc = desc; }
+        saveState();
         showToast('用語メモを更新しました');
       } else {
         state.memos.unshift({ id: 'm_' + Date.now(), term, category, desc });
-        showToast('用語メモを追加しました');
+        awardExp(10, true);
+        showToast('用語メモを追加しました（+10 EXP！）');
       }
-      saveState();
       closeModal();
       renderMemos();
     }
@@ -2512,6 +2944,7 @@
           target.memoTerm = options[answerIndex].text;
           target.memoDesc = options[answerIndex].desc;
         }
+        saveState();
         showToast('自作問題を更新しました');
       } else {
         state.customQuizzes.unshift({
@@ -2524,9 +2957,9 @@
           memoDesc: options[answerIndex].desc,
           isCustom: true
         });
-        showToast('自作問題を追加しました');
+        awardExp(10, true);
+        showToast('自作問題を追加しました（+10 EXP！）');
       }
-      saveState();
       closeModal();
       renderHome();
       renderSettings();
@@ -2548,7 +2981,8 @@
         logs: state.logs,
         memos: state.memos,
         quizHistory: state.quizHistory,
-        customQuizzes: state.customQuizzes
+        customQuizzes: state.customQuizzes,
+        pet: state.pet
       }, null, 2);
     }
 
@@ -2613,6 +3047,9 @@
         if (Array.isArray(parsed.memos)) state.memos = parsed.memos;
         if (parsed.quizHistory && typeof parsed.quizHistory === 'object') state.quizHistory = parsed.quizHistory;
         if (Array.isArray(parsed.customQuizzes)) state.customQuizzes = parsed.customQuizzes;
+        if (parsed.pet && typeof parsed.pet === 'object') {
+          state.pet = normalizePetState(parsed.pet);
+        }
         saveState();
         closeModal();
         renderHome();
